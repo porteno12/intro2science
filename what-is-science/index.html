@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מה הופך טענה למדעית? · יחידה 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1230;--deep:#141b45;--panel:#1b2456;--line:#33407f;--ink:#f3ecd9;--muted:#aab3dc;--sun:#ff8a3d;--sun2:#ffc15a;--laser:#3fe0c5;--bad:#ff6b81;--ok:#3fe0c5;
+--display:"Karantina","Arial Narrow",sans-serif;--body:"IBM Plex Sans Hebrew","Arial",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);font-size:18px;line-height:1.65;color:var(--ink);background:var(--night);min-height:100vh;
+background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 30%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 30% 62%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 90% 55%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 85%,#fff5 50%,transparent 51%),linear-gradient(180deg,#0d1230 0%,#141b45 70%,#2a1f4d 100%);background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 56px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.02;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(3rem,11vw,5.2rem);color:var(--sun2)}
+h2{font-size:clamp(2.2rem,7vw,3.2rem);color:var(--sun2)}
+p{margin:0 0 .7em}
+.nowrap{white-space:nowrap}
+.screen{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.screen.still{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,#1f2a63,#19204f);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,4vw,28px);box-shadow:0 18px 40px #0007}
+.kicker{font-weight:700;color:var(--laser);font-size:.95rem;letter-spacing:.04em;margin-bottom:4px}
+.unit{font-weight:600;color:var(--muted);font-size:1rem;margin-bottom:8px}
+.lede{font-size:1.12rem;color:var(--ink)}
+.illus{margin:10px auto 14px;display:block;width:100%;max-width:520px;height:auto}
+.illus text{font-family:var(--body);fill:var(--ink);font-size:13px}
+ul.pts{margin:.2em 0 .9em;padding:0;list-style:none;display:grid;gap:8px}
+ul.pts li{padding:9px 14px;border-inline-start:4px solid var(--sun);background:#0d123088;border-radius:10px}
+ul.pts li b{color:var(--sun2)}
+.term{background:#3fe0c518;border:1px dashed var(--laser);border-radius:12px;padding:10px 14px;margin:.4em 0 .9em}
+.term b{color:var(--laser)}
+.quote{border-inline-start:4px solid var(--laser);padding:6px 14px;margin:.5em 0;background:#0d123088;border-radius:10px;font-style:italic}
+.quote span{display:block;font-style:normal;color:var(--muted);font-size:.9rem}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.row .hint{color:var(--muted);font-size:.95rem;flex:1 1 200px}
+.btn{font-family:var(--body);font-size:1.05rem;font-weight:700;border:0;border-radius:999px;padding:12px 26px;background:linear-gradient(135deg,var(--sun),var(--sun2));color:#2a1405;cursor:pointer;transition:transform .15s,filter .15s,opacity .2s;box-shadow:0 6px 18px #ff8a3d55}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.07)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.link{display:flex;gap:12px;align-items:center;flex:1 1 280px;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:#0d123088;transition:border-color .2s,transform .2s}
+.link:hover{border-color:var(--laser);transform:translateY(-2px)}
+.link .ic{width:42px;height:42px;border-radius:12px;background:var(--laser);color:#06221d;display:grid;place-items:center;font-weight:700;font-size:1.2rem;flex:none}
+.link b{display:block;line-height:1.3}.link small{color:var(--muted);display:block;line-height:1.35}
+.link.seen{border-color:var(--laser)}
+label{display:block;font-weight:600;margin:10px 0 4px;color:var(--ink)}
+input[type=text],input[type=number],textarea{font:inherit;color:var(--ink);background:#0d1230;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input[type=number]{max-width:160px;font-size:1.3rem;font-weight:700;text-align:center}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--laser);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--sun)}
+.sl{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+.slv{font-family:var(--display);font-size:2.6rem;color:var(--sun2);text-align:center;line-height:1}
+/* top bar */
+.top{margin-bottom:14px}
+.top .l1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.92rem;color:var(--muted)}
+.top .l1 b{color:var(--ink)}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;padding:0}
+.bar{height:10px;border-radius:999px;background:#0d1230;border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(270deg,var(--sun),var(--sun2));border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots span{flex:1;height:5px;border-radius:9px;background:var(--line);transition:background .4s}
+.dots span.done{background:var(--laser)}.dots span.cur{background:var(--sun2)}
+/* question */
+.topic{display:inline-block;font-size:.85rem;font-weight:700;color:var(--laser);margin-bottom:4px}
+.ctx{background:#0d123099;border-radius:14px;padding:12px 16px;margin:0 0 14px;border:1px solid var(--line)}
+.ctx .lbl{display:block;font-weight:700;color:var(--sun2);font-size:.82rem;letter-spacing:.05em;margin-bottom:2px}
+.again{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.again summary{cursor:pointer;color:var(--muted);font-size:.95rem;font-weight:600}.again[open] summary{margin-bottom:10px;color:var(--sun2)}
+.q{font-size:1.2rem;font-weight:600;margin-bottom:12px}
+.opts{display:grid;gap:9px}
+.opt{font:inherit;text-align:start;color:var(--ink);display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#0d123088;cursor:pointer;transition:border-color .15s,transform .15s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--sun2);transform:translateX(-3px)}
+.opt .mk{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex:none;margin-top:3px;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:#06221d}
+.opt.sq .mk{border-radius:6px}
+.opt.sel{border-color:var(--sun2);background:#ff8a3d22}.opt.sel .mk{background:var(--sun2);border-color:var(--sun2)}
+.opt.ok{border-color:var(--ok);background:#3fe0c522}.opt.ok .mk{background:var(--ok);border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:#ff6b8122}.opt.bad .mk{background:var(--bad);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.ord{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}
+.ord li{counter-increment:n;display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#0d123088;transition:border-color .2s}
+.ord li::before{content:counter(n);font-family:var(--display);font-size:1.6rem;color:var(--sun2);width:22px;text-align:center}
+.ord li span{flex:1}
+.ord li.ok{border-color:var(--ok)}.ord li.bad{border-color:var(--bad)}
+.mv{font:inherit;width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.mv:disabled{opacity:.3}
+.srow{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#0d123088;margin-bottom:8px}
+.srow.ok{border-color:var(--ok)}.srow.bad{border-color:var(--bad)}
+.srow .right{grid-column:1/-1;color:var(--ok);font-size:.9rem;font-weight:600}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.92rem;font-weight:600;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip.sel{background:var(--sun2);border-color:var(--sun2);color:#2a1405}
+@media(max-width:560px){.srow{grid-template-columns:1fr}}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;animation:rise .4s both}
+.fb>div{flex:1 1 260px}
+.fb b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1}
+.fb p{margin:.3em 0 0}
+.fb.good{background:#3fe0c51f;border:2px solid var(--ok)}.fb.good b{color:var(--ok)}
+.fb.miss{background:#ff6b811f;border:2px solid var(--bad)}.fb.miss b{color:var(--bad)}
+.fb.info{background:#ffc15a1f;border:2px solid var(--sun2)}.fb.info b{color:var(--sun2)}
+.shake{animation:shake .45s}.pop{animation:pop .45s}
+@keyframes shake{20%{transform:translateX(8px)}40%{transform:translateX(-8px)}60%{transform:translateX(5px)}80%{transform:translateX(-5px)}}
+@keyframes pop{40%{transform:scale(1.025)}}
+.recall{background:#0d123099;border:1px dashed var(--sun2);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.recall small{color:var(--sun2);font-weight:700;display:block}
+/* cover */
+.cover{text-align:center;padding-top:10px}
+.cover .who{color:var(--muted);margin-top:14px;font-size:.95rem}
+.cover form{text-align:start;margin-top:8px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+/* result */
+.ring{width:190px;height:190px;margin:6px auto 0;display:block}
+.ring text{font-family:var(--display);font-size:64px;fill:var(--ink)}
+.res h3{font-family:var(--display);font-size:1.9rem;color:var(--sun2);margin:18px 0 4px;font-weight:700}
+.res ul{margin:0;padding-inline-start:20px}
+.ans{background:#0d123099;border-radius:12px;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
+.ans small{display:block;color:var(--laser);font-weight:700;white-space:normal}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+/* illustration motion */
+.needle{transform-origin:160px 150px;animation:needle 3.2s ease-in-out infinite alternate}
+@keyframes needle{0%,15%{transform:rotate(-60deg)}70%,100%{transform:rotate(0deg)}}
+.orbit{animation:orbit 9s linear infinite;transform-origin:260px 96px}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.sunpath{offset-path:path("M60 92 C 140 40, 380 40, 460 92 C 380 124, 140 124, 60 92 Z");animation:path 10s linear infinite}
+@keyframes path{to{offset-distance:100%}}
+.beam{stroke-dasharray:10 10;animation:beam 1.2s linear infinite}
+@keyframes beam{to{stroke-dashoffset:-40}}
+.blink{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}.card{box-shadow:none;border-color:#999;background:#fff}.btn,.top,#conf{display:none!important}h1,h2,.res h3{color:#000}.ans{background:#f3f3f3}.ring text{fill:#000}}
+</style>
+</head>
+<body>
+<canvas id="conf"></canvas>
+<div class="wrap"><div id="app"></div></div>
+<script>
+var PASS = 60;
+var KEY = 'unit4-what-is-science-v2';
+
+/* ---------- illustrations ---------- */
+var ILLUS = [
+/* 0 gyroscope dial */
+'<svg class="illus" viewBox="0 0 320 190" role="img" aria-label="מחוג של מכשיר מדידה שנעצר על 15 מעלות לשעה"><path d="M40 150 A120 120 0 0 1 280 150" fill="none" stroke="#33407f" stroke-width="14" stroke-linecap="round"/><path d="M100 46 A120 120 0 0 1 160 30" fill="none" stroke="#ff8a3d" stroke-width="14" stroke-linecap="round" class="blink"/><text x="56" y="176" text-anchor="middle">0</text><text x="160" y="20" text-anchor="middle" style="fill:#ffc15a;font-weight:700">15° לשעה</text><g class="needle"><line x1="160" y1="150" x2="160" y2="46" stroke="#f3ecd9" stroke-width="5" stroke-linecap="round"/></g><circle cx="160" cy="150" r="11" fill="#3fe0c5"/></svg>',
+/* 1 cycle of science */
+'<svg class="illus" viewBox="0 0 520 200" role="img" aria-label="מעגל התהליך המדעי"><ellipse cx="260" cy="96" rx="190" ry="70" fill="none" stroke="#33407f" stroke-width="3" stroke-dasharray="6 8"/><g class="orbit"><circle cx="450" cy="96" r="9" fill="#ff8a3d"/></g><g><circle cx="260" cy="26" r="7" fill="#3fe0c5"/><text x="260" y="14" text-anchor="middle">מודדים</text><circle cx="440" cy="74" r="7" fill="#3fe0c5"/><text x="470" y="60" text-anchor="middle">בודקים שוב</text><circle cx="380" cy="150" r="7" fill="#3fe0c5"/><text x="400" y="180" text-anchor="middle">מפרסמים</text><circle cx="140" cy="150" r="7" fill="#3fe0c5"/><text x="120" y="180" text-anchor="middle">אחרים משחזרים</text><circle cx="80" cy="74" r="7" fill="#3fe0c5"/><text x="56" y="60" text-anchor="middle">מעדכנים</text></g></svg>',
+/* 2 form without process */
+'<svg class="illus" viewBox="0 0 520 190" role="img" aria-label="שתי דמויות עם אותו ציוד: באחת יש תהליך ובשנייה רק מעטפת"><g><rect x="50" y="24" width="180" height="130" rx="18" fill="#141b45" stroke="#3fe0c5" stroke-width="3"/><circle cx="140" cy="88" r="34" fill="none" stroke="#3fe0c5" stroke-width="3" stroke-dasharray="8 6" class="beam"/><text x="140" y="93" text-anchor="middle" style="font-weight:700">תהליך</text><text x="140" y="176" text-anchor="middle" style="fill:#3fe0c5;font-weight:700">מדע</text></g><g><rect x="290" y="24" width="180" height="130" rx="18" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-dasharray="10 8"/><text x="380" y="82" text-anchor="middle">מכשירים · מספרים</text><text x="380" y="104" text-anchor="middle">מונחים · כנסים</text><text x="380" y="176" text-anchor="middle" style="fill:#ff8a3d;font-weight:700">פסאודו-מדע</text></g></svg>',
+/* 3 midnight sun */
+'<svg class="illus" viewBox="0 0 520 190" role="img" aria-label="שמש שמקיפה את האופק בלי לשקוע"><path d="M60 92 C 140 40, 380 40, 460 92 C 380 124, 140 124, 60 92 Z" fill="none" stroke="#ffc15a" stroke-width="2" stroke-dasharray="4 8" opacity=".6"/><circle r="16" fill="#ffc15a" class="sunpath"/><path d="M0 132 L90 118 L170 134 L260 114 L350 132 L430 116 L520 134 L520 190 L0 190 Z" fill="#dfe8ff"/><path d="M0 150 L520 150" stroke="#aab3dc" stroke-width="1"/><text x="260" y="176" text-anchor="middle" style="fill:#141b45;font-weight:700">אנטארקטיקה, דצמבר</text></svg>',
+/* 4 laser to the moon */
+'<svg class="illus" viewBox="0 0 520 190" role="img" aria-label="קרן לייזר מכדור הארץ אל מחזיר אור על הירח וחזרה"><circle cx="90" cy="110" r="56" fill="#2b5fd9"/><path d="M60 86 q20 -18 44 -6 q10 18 -8 30 q-26 6 -36 -24z" fill="#3fe0c5" opacity=".8"/><circle cx="440" cy="70" r="34" fill="#f3ecd9"/><circle cx="430" cy="62" r="6" fill="#cfc7b0"/><circle cx="452" cy="82" r="4" fill="#cfc7b0"/><line x1="138" y1="92" x2="408" y2="72" stroke="#3fe0c5" stroke-width="3" class="beam"/><rect x="404" y="66" width="10" height="10" fill="#ff8a3d" class="blink"/><text x="90" y="186" text-anchor="middle">מצפה בצרפת</text><text x="440" y="126" text-anchor="middle">מחזיר אור</text></svg>',
+/* 5 independent vs copied sources */
+'<svg class="illus" viewBox="0 0 520 200" role="img" aria-label="שלושה מקורות בלתי תלויים מול שלושה מקורות שמעתיקים ממקור אחד"><g stroke="#3fe0c5" stroke-width="3" class="beam"><line x1="60" y1="40" x2="130" y2="140"/><line x1="130" y1="30" x2="130" y2="140"/><line x1="200" y1="40" x2="130" y2="140"/></g><circle cx="60" cy="36" r="13" fill="#3fe0c5"/><circle cx="130" cy="26" r="13" fill="#3fe0c5"/><circle cx="200" cy="36" r="13" fill="#3fe0c5"/><circle cx="130" cy="146" r="15" fill="#ffc15a"/><text x="130" y="186" text-anchor="middle" style="fill:#3fe0c5;font-weight:700">שלושה מקורות</text><g stroke="#ff8a3d" stroke-width="3"><line x1="320" y1="36" x2="390" y2="88"/><line x1="390" y1="26" x2="390" y2="88"/><line x1="460" y1="36" x2="390" y2="88"/><line x1="390" y1="88" x2="390" y2="140"/></g><circle cx="320" cy="36" r="13" fill="#ff8a3d"/><circle cx="390" cy="26" r="13" fill="#ff8a3d"/><circle cx="460" cy="36" r="13" fill="#ff8a3d"/><circle cx="390" cy="90" r="11" fill="#ff8a3d" class="blink"/><circle cx="390" cy="146" r="15" fill="#ffc15a"/><text x="390" y="186" text-anchor="middle" style="fill:#ff8a3d;font-weight:700">בעצם מקור אחד</text></svg>',
+/* 6 magnifier */
+'<svg class="illus" viewBox="0 0 520 170" role="img" aria-label="זכוכית מגדלת מעל סימן שאלה"><circle cx="240" cy="76" r="52" fill="#141b45" stroke="#ffc15a" stroke-width="8"/><line x1="280" y1="114" x2="330" y2="158" stroke="#ffc15a" stroke-width="12" stroke-linecap="round"/><text x="240" y="100" text-anchor="middle" style="font-family:Karantina,sans-serif;font-size:72px;fill:#3fe0c5" class="blink">?</text></svg>',
+/* 7 return */
+'<svg class="illus" viewBox="0 0 520 170" role="img" aria-label="שמש זורחת מעל האופק"><circle cx="260" cy="120" r="46" fill="#ffc15a" class="blink"/><rect x="0" y="120" width="520" height="50" fill="#141b45"/><path d="M0 120 L520 120" stroke="#ff8a3d" stroke-width="3"/></svg>'
+];
+
+/* ---------- stages ---------- */
+var STAGES = [
+{t:'ניסוי של 20,000 דולר', html:'<p class="lede">סרט תיעודי משנת 2018 עוקב אחרי צוות של חובבים שקנה מכשיר מדידה יקר במיוחד. הם היו בטוחים שהוא יוכיח שהם צודקים. מה שקרה אחר כך הוא הסיפור של היחידה הזו.</p><p>הסיפור יתחיל מיד. רגע לפניו יש שאלה אישית אחת אליכם. אין לה תשובה נכונה, ונחזור אליה בסוף הפעילות.</p>'},
+{t:'מה מדענים עושים כשהם טועים', html:'<p class="lede">מדע הוא לא אוסף של עובדות נכונות. מדע הוא דרך לבדוק. מה שהופך ידע למדעי הוא התהליך שהוא עבר.</p><ul class="pts"><li><b>מודדים, ובודקים שוב.</b> אולי המכשיר טעה? אולי אנחנו?</li><li><b>מפרסמים את השיטה ואת הנתונים.</b> גם כשהתוצאה מאכזבת, כדי שאחרים יוכלו לבדוק.</li><li><b>קבוצה אחרת משחזרת.</b> אם רק אתם מקבלים את התוצאה, משהו חשוד.</li><li><b>כשהראיות סותרות את ההשערה, משנים את ההשערה.</b> לא את הראיות.</li></ul><div class="term"><b>קובעים מראש.</b> לפני הניסוי מחליטים איזו תוצאה תגרום לנו לומר: טעינו.</div>', link:{url:'https://www.ted.com/talks/siska_de_baerdemaeker_science_vs_pseudoscience',ic:'▶',title:'שלוש שאלות לפני שמאמינים למשהו',desc:'סרטון אנימציה קצר על מדע ופסאודו-מדע. הסרטון באנגלית.'}},
+{t:'נראה כמו מדע', html:'<p class="lede"><b>פסאודו-מדע</b> הוא ידע שלובש את הבגדים של המדע: מכשירים, מספרים, מונחים וכנסים. חסר בו הדבר העיקרי, הנכונות לגלות שטעינו.</p><ul class="pts"><li><b>המסקנה ידועה מראש.</b> הניסוי נועד רק לאשר אותה.</li><li><b>כל תוצאה סותרת מקבלת תירוץ.</b></li><li><b>אין תוצאה שתשכנע.</b> שאלו אותם מה ישנה את דעתם, ולא תקבלו תשובה.</li></ul><div class="term"><b>השערת אד הוק.</b> במילים פשוטות: תירוץ בדיעבד. זו השערה שמוסיפים אחרי שהניסוי סתר את הטענה, רק כדי להציל אותה. אף אחד לא ניבא אותה מראש, ואי אפשר לבדוק אותה.</div>'},
+{t:'קצה העולם, דצמבר 2024', html:'<p class="lede">שש שנים אחרי הג\'ירוסקופ, כומר מקולורדו בשם ויל דאפי מציע הצעה: בואו ניסע לאנטארקטיקה ונראה בעיניים.</p><p>ארבעה מאמיני ארץ שטוחה וארבעה שמאמינים בכדור יוצאים יחד. לפי המודל השטוח, השמש חייבת לשקוע שם גם בקיץ. לפי מודל הכדור, היא תקיף את השמיים 24 שעות בלי לשקוע. דאפי התחייב מראש: אם השמש תשקע, הוא יודה שהארץ שטוחה.</p><p>השמש לא שקעה.</p><div class="quote">חשבתי שאין דבר כזה, שמש שזורחת 24 שעות. עכשיו אני באמת מאמין שיש.<span>ג\'רן קמפנלה, מהבולטים בקהילת הארץ השטוחה, שהיה חבר גם בצוות של ניסוי הג\'ירוסקופ</span></div><div class="quote">אני לא חושב שזה מוכיח שהארץ כדורית. זו רק נקודת נתונים אחת.<span>אוסטין ויטסיט, משתתף אחר במסע</span></div>', gate:true, link:{url:'https://www.walla.co.il/news/donotmiss/3713635',ic:'ק',title:'נסעו 15,000 קילומטר, והתאכזבו ממה שגילו',desc:'כתבה קצרה על המסע. קראו אותה לפני שממשיכים.'}},
+{t:'לא הייתם שם. אז איך אתם יודעים?', html:'<p class="lede">אף אחד מאיתנו לא עמד על הירח ב-1969. אז על מה אנחנו סומכים כשאנחנו אומרים שבני אדם נחתו שם?</p><p>לא על הודעה אחת, אלא על ראיות שמגיעות מכיוונים שונים:</p><ul class="pts"><li><b>מחזירי אור.</b> האסטרונאוטים השאירו על הירח לוחות של מנסרות זכוכית, שמחזירות אור בדיוק לכיוון שממנו הגיע. מצפה כוכבים בדרום צרפת משגר אליהם קרן לייזר עד היום, וקולט אותה בחזרה.</li><li><b>צילומים של מדינות אחרות.</b> חללית הודית שמקיפה את הירח צילמה ב-2021 את החלק של רכב הנחיתה של אפולו 11 שנשאר שם. חללית דרום קוריאנית צילמה אתרי נחיתה ב-2023.</li><li><b>היריבה עקבה.</b> ברית המועצות, שהתחרתה בארצות הברית על הירח, עקבה אחרי הטיסות בזמן אמת.</li></ul><p>שימו לב: כל ראיה מוכיחה דבר קצת אחר. זו בדיוק הנקודה.</p>'},
+{t:'מי בחר לכם את המקור?', html:'<p class="lede">מקור אחד, אמין ככל שיהיה, יכול לטעות. לכן שואלים שאלה אחרת: האם מקורות שאין ביניהם קשר מגיעים לאותה תוצאה?</p><div class="term"><b>הצלבה.</b> בדיקה של אותה עובדה מול כמה מקורות בלתי תלויים: כאלה שלא מעתיקים זה מזה, שאין להם אינטרס משותף, ושהגיעו לתוצאה בדרכים שונות.</div><p>ויש עוד שאלה, חדשה יחסית: איך המקור הגיע אליכם? חוקרת אמריקאית ראיינה 30 משתתפים בכנס של מאמיני ארץ שטוחה. 29 מהם סיפרו שנחשפו לרעיון לראשונה בסרטונים ביוטיוב.</p>', gate:true, link:{url:'https://davidson.org.il/read-experience/firefly/%D7%95%D7%A2%D7%99%D7%93%D7%AA-%D7%94%D7%90%D7%A8%D7%A5-%D7%94%D7%A9%D7%98%D7%95%D7%97%D7%94-%D7%95%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%99%D7%A8%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%97%D7%A8%D7%95%D7%AA/',ic:'ק',title:'ועידת הארץ השטוחה בכפר סבא',desc:'כתבה של מכון דוידסון, פברואר 2025. קראו לפחות את החלק על יוטיוב ועל האלגוריתמים.'}},
+{t:'עכשיו תורכם', html:'<p class="lede">עד כאן חקרנו אנשים אחרים. עכשיו אתם החוקרות והחוקרים, והנושא הוא משהו שאתם עצמכם בטוחים בו.</p><p>קחו את הזמן. מותר לחפש ברשת, ורצוי.</p>'},
+{t:'חוזרים לשאלה', html:'<p class="lede">בתחילת הדרך כתבתם מה היה צריך לקרות כדי שתשנו את דעתכם. הגיע הזמן לקרוא את זה שוב, בעיניים של מי שעבר את כל הדרך.</p>'}
+];
+
+/* ---------- items ---------- */
+var GYRO = 'הסרט התיעודי <bdi class="nowrap">Behind the Curve</bdi>, משנת 2018, עוקב אחרי צוות של חובבים שהאמין ש<b>הארץ שטוחה ואינה מסתובבת</b>. הצוות החליט לבדוק את זה בניסוי, וקנה בכ-20,000 דולר <b>ג\'ירוסקופ לייזר</b>: מכשיר שמודד אם המקום שהוא מונח בו מסתובב, ובאיזה קצב.';
+var GYRO_END = 'צוות שהאמין שהארץ אינה מסתובבת הפעיל ג\'ירוסקופ לייזר, מכשיר שמודד סיבוב. לפי ההשערה שלהם המכשיר היה אמור להראות אפס. הוא הראה 15 מעלות בשעה, בדיוק כמו שחוזה מודל הכדור המסתובב. הצוות טען שמשהו מהשמיים משבש את המכשיר, בודד אותו בתא מיוחד, קיבל שוב 15, ולא שינה את דעתו.';
+var ANT = 'דצמבר 2024, אנטארקטיקה. מאמיני ארץ שטוחה ומאמיני כדור נסעו יחד לבדוק אם השמש שוקעת שם בקיץ. המודל השטוח חזה שהיא תשקע. מודל הכדור חזה שהיא תיראה 24 שעות ברצף. השמש לא שקעה.';
+var MOON = 'שלוש ראיות לנחיתה על הירח, משלושה גורמים שונים:<br>1. <b>מחזירי אור</b> שהושארו על הירח. מצפה בצרפת משגר אליהם לייזר ומקבל החזר.<br>2. <b>צילומים</b> של אתרי הנחיתה מחלליות של הודו ושל דרום קוריאה, שמקיפות את הירח.<br>3. <b>מעקב</b> של ברית המועצות, היריבה, אחרי הטיסות בזמן אמת.';
+var ITEMS = [
+{s:0,type:'open',slider:'כמה אתם בטוחים שכדור הארץ עגול?',topic:'נקודת פתיחה',ctx:'שתי שאלות אישיות לפני שמתחילים. הזיזו את המחוון, ואז כתבו. אין כאן תשובה נכונה, ואין צורך לחפש מידע.',q:'מה היה צריך לקרות כדי שתשנו את דעתכם?',ph:'כתבו בכנות. מה הייתם צריכים לראות, למדוד או לשמוע?',how:'כתבו שניים או שלושה משפטים משלכם.'},
+{s:0,type:'num',topic:'מה מודל הכדור חוזה',ctx:GYRO + '<br><br>לפני שמפעילים את המכשיר, נבדוק מה הוא אמור להראות לפי כל אחת משתי ההשערות. נתחיל במודל המקובל, שלפיו הארץ היא כדור שמסתובב.',q:'חשבו: כדור הארץ משלים סיבוב שלם, 360 מעלות, ב-24 שעות. כמה מעלות הוא מסתובב בשעה אחת?',ans:15,unit:'מעלות בשעה',how:'זה תרגיל חילוק, לא ניחוש. מותר להשתמש במחשבון.',why:'360 חלקי 24 הם 15. כלומר, אם הארץ מסתובבת, הג\'ירוסקופ אמור להראות סיבוב של 15 מעלות בכל שעה. זכרו את המספר הזה, הוא יחזור מיד.'},
+{s:0,type:'single',topic:'מה ההשערה של הצוות חוזה',ctx:GYRO + '<br><br>חישבתם: לפי מודל הכדור המסתובב, המכשיר יראה <b>15 מעלות בשעה</b>.',q:'ומה המכשיר אמור להראות לפי ההשערה של הצוות, שהארץ אינה מסתובבת בכלל?',opts:['אפס: המכשיר לא יזהה שום סיבוב','15 מעלות בשעה','360 מעלות בשעה','תוצאה אחרת בכל שעה'],ans:0,how:'חשבו בהיגיון: מה מודד מכשיר סיבוב כשאין סיבוב?',why:'אם הארץ אינה מסתובבת, מכשיר שמודד סיבוב יראה אפס. זה מה שהופך את הניסוי לטוב: שתי ההשערות חוזות מספרים שונים, אפס מול 15, ולכן המדידה יכולה להכריע ביניהן.'},
+{s:0,type:'predict',topic:'ניבוי',ctx:'שתי התחזיות על השולחן: <b>אפס</b> לפי ההשערה של הצוות, <b>15 מעלות בשעה</b> לפי מודל הכדור המסתובב.<br><br>הצוות הפעיל את הג\'ירוסקופ. התוצאה: <b>15 מעלות בשעה</b>. המכשיר שהם עצמם קנו סתר את ההשערה שלהם.',q:'נבאו: מה לדעתכם הצוות עשה אחרי שראה את התוצאה?',opts:['הודה שטעה ושינה את עמדתו','בדק את המכשיר, מצא שהוא תקין ופרסם את התוצאה','טען שמשהו מבחוץ משבש את המכשיר','הסתיר את התוצאה'],how:'זה ניחוש. אין תשובה נכונה, ומיד תגלו מה קרה.',reveal:'הם טענו שהמכשיר קולט השפעה כלשהי מהשמיים, וניסו לבודד אותו בתוך תא מיוחד. התוצאה חזרה: 15 מעלות בשעה. גם אז הם לא שינו את דעתם. למה? זו השאלה שנחקור.'},
+
+{s:1,type:'single',topic:'תגובה לתוצאה סותרת',ctx:'מיישמים את מה שקראתם על התהליך המדעי. חוקרת שיערה שחומר חדש יוליך חשמל טוב יותר מנחושת. המדידה שלה הראתה את ההפך: החומר מוליך פחות.',q:'מה הדרך המדעית להמשיך מכאן?',opts:['לבדוק את המדידה, ואם היא תקינה לעדכן את ההשערה ולפרסם גם את הכישלון','לחזור על הניסוי עד שתתקבל התוצאה שציפתה לה','להחליף מכשיר, כי מכשיר שסותר את ההשערה כנראה מקולקל','לפרסם רק את המדידות שהתאימו להשערה'],ans:0,how:'התשובה נשענת על ההסבר של השלב. אפשר לפתוח אותו שוב למטה.',why:'בדיקה של המדידה היא חובה, אבל היא לא תירוץ. אם המדידה תקינה, ההשערה היא שמשתנה. מי שחוזר על הניסוי רק עד שהוא "מצליח", או מפרסם רק מה שמתאים, כבר לא בודק את ההשערה אלא מגן עליה.'},
+{s:1,type:'order',topic:'דרכו של ממצא',ctx:'ממצא חדש לא הופך לידע מדעי ביום אחד. הוא עובר כמה תחנות, ובכל אחת מהן הוא יכול ליפול. חמש התחנות מופיעות כאן בסדר מבולבל.',q:'סדרו את התחנות מהראשונה, למעלה, עד האחרונה, למטה.',items:['מדידה ראשונה במעבדה','הצוות חוזר על המדידה ומחפש טעויות','פרסום השיטה והנתונים','קבוצה אחרת משחזרת את הניסוי','הקהילה המדעית מקבלת את הממצא'],how:'לחצו על החצים כדי להזיז שורה למעלה או למטה.',why:'קודם בודקים בבית, ורק אז מפרסמים. הפרסום הוא לא סוף הדרך אלא הזמנה לאחרים לנסות להפיל את הממצא. רק ממצא ששרד שחזור עצמאי הופך לידע מקובל.'},
+{s:1,type:'single',topic:'קביעה מראש',ctx:'הצוות של הג\'ירוסקופ לא אמר לפני הניסוי איזו תוצאה תשכנע אותו שטעה. כשהתקבלה התוצאה 15, הוא מצא לה הסבר אחר. מדענים נוהגים הפוך: הם מודיעים מראש איזו תוצאה תפיל את ההשערה שלהם.',q:'למה חשוב לקבוע את זה לפני הניסוי, ולא אחריו?',opts:['כי אחרי שרואים את התוצאה, קל מאוד להתאים את הפרשנות למה שרצינו','כי כך הניסוי מתקצר','כי כך המכשיר מדויק יותר','כי זה נדרש רק בניסויים יקרים'],ans:0,how:'חשבו על מה שקרה לצוות אחרי שראה את התוצאה.',why:'אחרי שהתוצאה כבר ידועה, כמעט תמיד אפשר למצוא לה הסבר שמתאים לנו. מי שהתחייב מראש לא יכול להזיז את הקו אחר כך. זה לא קשור לדיוק המכשיר או למחיר הניסוי.'},
+
+{s:2,type:'multi',topic:'סימני זיהוי',ctx:'<b>תזכורת, סיפור הג\'ירוסקופ:</b> ' + GYRO_END,q:'אילו מהמשפטים הבאים מתארים נכון את מה שקרה בסיפור, והם גם סימנים של פסאודו-מדע?',opts:['המסקנה נקבעה לפני הניסוי','ההסבר לתוצאה הומצא רק אחרי שהיא התקבלה','לא הוגדרה מראש תוצאה שתשכנע אותם שטעו','הם לא ערכו ניסוי','המכשיר שלהם לא היה מדויק'],ans:[0,1,2],how:'יש יותר מתשובה נכונה אחת. בדקו כל משפט מול התזכורת.',why:'שלושת הראשונים קרו כולם. שני האחרונים לא: הם דווקא ערכו ניסוי, והמכשיר היה מדויק מאוד. זה מה שמבלבל בפסאודו-מדע. מבחוץ הכול נראה תקין, והבעיה נמצאת במה שעושים עם התוצאה.'},
+{s:2,type:'sort',topic:'השערת אד הוק',ctx:'<b>השערת אד הוק</b> היא תירוץ בדיעבד: השערה שמוסיפים אחרי ניסוי שנכשל, רק כדי להציל את הטענה, בלי שאפשר לבדוק אותה. <b>תיקון מדעי</b> מצביע על טעות שאפשר לאתר, לתקן ולמדוד מחדש.<br><br>כל אחד מארבעת המשפטים נאמר אחרי ניסוי שלא נתן את התוצאה הצפויה.',q:'לכל משפט בחרו: השערת אד הוק, או תיקון מדעי?',cats:['השערת אד הוק','תיקון מדעי'],rows:[['המכשיר קלט אנרגיה מהשמיים, ולכן התוצאה לא נחשבת.',0,'ההסבר הומצא אחרי התוצאה, ואף אחד לא ניבא אותו מראש.'],['מצאנו כבל רופף. תיקנו, מדדנו שוב, והתוצאה השתנתה.',1,'הטעות אותרה, תוקנה ונבדקה שוב במדידה.'],['הניסוי מצליח רק אצל מי שמאמין בו.',0,'תנאי כזה אי אפשר לבדוק, והוא מגן על המסקנה מכל כישלון.'],['ההשערה הייתה שגויה. ננסח חדשה ונבדוק גם אותה.',1,'ההשערה משתנה בעקבות הראיות, והחדשה עומדת למבחן.']],how:'שאלו על כל משפט: האם אפשר לבדוק את ההסבר הזה?',why:'ההבדל הוא בבדיקה. תיקון מדעי מצביע על טעות שאפשר לאתר ולמדוד מחדש. השערת אד הוק רק מסבירה למה התוצאה "לא נחשבת", בלי שאפשר לבדוק את ההסבר.'},
+{s:2,type:'single',topic:'צורה מול תהליך',ctx:'<b>תזכורת:</b> לצוות היה ג\'ירוסקופ לייזר בשווי 20,000 דולר, המדידה שלו הייתה קפדנית, והוא חזר עליה גם אחרי שבודד את המכשיר. ובכל זאת, מה שהוא עשה נחשב פסאודו-מדע.',q:'למה זה עדיין לא מדע?',opts:['כי מדע נקבע לפי מה שעושים עם התוצאה, לא לפי הציוד','כי לא היו להם תארים אקדמיים','כי המכשיר לא נבנה במעבדה מוכרת','כי הניסוי לא פורסם בעיתון'],ans:0,how:'חפשו את התשובה שמסבירה את ההבדל העקרוני, לא פרט טכני.',why:'ציוד, תארים ופרסום הם הצורה החיצונית של המדע. גם חובבים בלי תארים יכולים לעשות מדע מצוין, אם הם מוכנים לקבל תוצאה שסותרת אותם. כאן המדידה הייתה טובה, והיחס לתוצאה הוא שנכשל.'},
+
+{s:3,type:'single',topic:'התחייבות מראש',ctx:'<b>תזכורת:</b> בניסוי הג\'ירוסקופ ב-2018 אף אחד לא אמר מראש איזו תוצאה תכריע. עכשיו חשבו על המסע לאנטארקטיקה ב-2024, שעליו קראתם בכתבה ובמסך הקודם.',q:'מה היה שונה במסע לאנטארקטיקה, עוד לפני שיצאו לדרך?',opts:['הוגדר מראש איזו תצפית תכריע, ומה כל מודל חוזה','נקבע מראש מי ינצח בוויכוח','הוסכם שהתוצאות לא יפורסמו','רק צד אחד הורשה לצלם'],ans:0,how:'התשובה נמצאת בתיאור המסע. אפשר לפתוח אותו שוב למטה.',why:'שני המודלים חזו דברים שונים, שמש שוקעת מול שמש של 24 שעות, וזה נאמר בקול לפני המסע. המארגן אפילו התחייב שאם השמש תשקע, הוא יודה שהארץ שטוחה. כשהקו מסומן מראש, קשה הרבה יותר להזיז אותו אחר כך.'},
+{s:3,type:'single',topic:'שתי תגובות',ctx:'ג\'רן קמפנלה מופיע בשני הסיפורים.<br><b>2018:</b> הוא היה חבר בצוות שערך את ניסוי הג\'ירוסקופ, קיבל תוצאה סותרת ומצא לה תירוץ.<br><b>2024:</b> הוא עמד באנטארקטיקה, ראה שהשמש לא שוקעת, ואמר: "חשבתי שאין דבר כזה, שמש שזורחת 24 שעות. עכשיו אני באמת מאמין שיש."',q:'מה ההבדל בין שתי התגובות שלו?',opts:['ב-2024 הוא קיבל את התצפית ועדכן את מה שהוא מאמין בו','ב-2024 המכשיר היה יקר יותר','ב-2018 לא נמדד דבר','אין שום הבדל'],ans:0,how:'השוו בין שתי השורות ברקע.',why:'ב-2018 התוצאה קיבלה תירוץ. ב-2024 קמפנלה אמר בקול שחשב אחרת, ושהתצפית שינתה את דעתו. הוא לא הכריז שהארץ כדור, אבל את מה שראה בעיניו הוא קיבל. זו בדיוק ההתנהגות שמבדילה מדע מפסאודו-מדע, והיא לא תלויה בתואר או במקצוע.'},
+{s:3,type:'single',topic:'להפריך מול להוכיח',ctx:ANT + '<br><br>אוסטין ויטסיט, מאמין ארץ שטוחה שהשתתף במסע, הגיב כך: "אני לא חושב שזה מוכיח שהארץ כדורית. זו רק נקודת נתונים אחת."',q:'האם ויטסיט צודק?',opts:['חלקית: תצפית אחת לא מוכיחה מודל שלם, אבל היא מספיקה כדי להפריך מודל שחזה את ההפך','צודק לגמרי: צריך אלפי תצפיות לפני שמסיקים משהו','טועה לגמרי: תצפית אחת מוכיחה שהארץ כדור','אי אפשר לדעת'],ans:0,how:'שאלה למחשבה. שימו לב שיש כאן שני מודלים, ושאלה נפרדת לגבי כל אחד.',why:'יש כאן אי-סימטריה חשובה. כדי לבסס מודל צריך ראיות רבות מכיוונים שונים, ובזה ויטסיט צודק. אבל כדי להפיל מודל מספיקה תצפית אחת אמינה שסותרת את מה שהוא חזה. המודל השטוח חזה שהשמש תשקע, והיא לא שקעה.'},
+
+{s:4,type:'single',topic:'מה ראיה מוכיחה',ctx:'<b>מחזיר אור</b> הוא לוח של מנסרות זכוכית קטנות, שמחזיר קרן לייזר בדיוק לכיוון שממנו הגיעה, כמו מחזיר האור של אופניים. אסטרונאוטים של אפולו השאירו לוחות כאלה על הירח. מצפה כוכבים בדרום צרפת משגר אליהם קרן לייזר, וקולט את ההחזר שלה.',q:'מה הראיה הזו, לבדה, <u>לא</u> מוכיחה?',opts:['שבני אדם היו על הירח','שיש על הירח חפץ מעשה ידי אדם','שמשהו מכדור הארץ הגיע לירח','שאפשר למדוד את המרחק לירח'],ans:0,how:'בדקו כל אפשרות: האם החזר של לייזר מספיק כדי להוכיח אותה?',why:'מחזיר אור מוכיח שציוד מעשה ידי אדם הגיע לירח. הוא לא מוכיח שאדם הניח אותו שם: גם רכבים סובייטיים לא מאוישים, שנחתו על הירח בלי אף אדם, נשאו מחזירים כאלה. חוקר טוב שואל על כל ראיה מה בדיוק היא מוכיחה, ומה לא.'},
+{s:4,type:'single',topic:'צירוף ראיות',ctx:MOON,q:'למה הצירוף של שלוש הראיות חזק יותר מכל אחת מהן לבדה?',opts:['כל ראיה סוגרת פרצה שאחרת משאירה, והן מגיעות מגורמים שונים','כי שלוש ראיות תמיד נכונות יותר מאחת','כי הן חדשות יותר','כי כולן הגיעו מאותו מקור'],ans:0,how:'היזכרו בשאלה הקודמת: מה מחזיר האור לבדו לא הוכיח?',why:'מספר לבדו לא מספיק: שלוש ראיות שנשענות זו על זו שוות לאחת. הכוח כאן בא מכך שהראיות שונות זו מזו ומגיעות ממדינות שונות, כך שכדי לזייף את כולן נדרש שיתוף פעולה בין יריבות.'},
+
+{s:5,type:'single',topic:'אינטרס',ctx:'נניח שמישהו טוען שהנחיתה על הירח זויפה. כדי שזיוף כזה יצליח, כל מי שיכול היה לחשוף אותו חייב היה לשתוק או לשתף פעולה. נבדוק מי היה מוכן לזה.<br><br><b>תזכורת:</b> בשנות השישים ארצות הברית וברית המועצות התחרו מי תגיע ראשונה לירח.',q:'איזה מהמקורות הבאים הכי קשה לחשוד בו ששיתף פעולה עם זיוף?',opts:['ברית המועצות, שהתחרתה בארצות הברית','סוכנות החלל האמריקאית','עיתון אמריקאי מאותה תקופה','אסטרונאוט שהשתתף במשימה'],ans:0,how:'שאלו על כל מקור: מה הוא היה מרוויח או מפסיד אם הזיוף היה נחשף?',why:'לברית המועצות היה כל אינטרס לחשוף זיוף, והיא לא עשתה זאת. כשמקור מאשר דבר שמנוגד לאינטרס שלו, העדות שלו שווה במיוחד. שלושת האחרים קשורים לצד שהיה מרוויח מהסיפור.'},
+{s:5,type:'multi',topic:'מקורות בלתי תלויים',ctx:'<b>הצלבה</b> היא בדיקה של אותה עובדה מול כמה מקורות בלתי תלויים. אבל מה בעצם הופך שני מקורות לבלתי תלויים? חמש הצעות לפניכם, ורק חלק מהן נכונות.',q:'סמנו את כל התנאים שבאמת הופכים שני מקורות לבלתי תלויים זה בזה.',opts:['הם לא מעתיקים זה מזה','אין להם אינטרס משותף','הם הגיעו לתוצאה בשיטות שונות','שניהם מפורסמים מאוד','הם פורסמו באותו יום'],ans:[0,1,2],how:'יש יותר מתשובה נכונה אחת.',why:'אי-תלות פירושה שאם אחד טעה או שיקר, אין סיבה שהשני יטעה באותו אופן. פרסום ותאריך לא קשורים לכך: שני ערוצים מפורסמים יכולים להעתיק זה מזה באותו יום.'},
+{s:5,type:'single',topic:'ספירת מקורות',ctx:'חיפשתם ביוטיוב תשובה לשאלה שמעניינת אתכם, ומצאתם עשרה סרטונים שונים. כולם אומרים בדיוק אותו דבר. זה מרגיש משכנע מאוד.',q:'האם יש לכם עכשיו עשרה מקורות?',opts:['לא בהכרח: אם כולם נשענים על אותו סרטון מקורי, יש לכם מקור אחד','כן, עשרה סרטונים הם עשרה מקורות','כן, אם הסרטונים ארוכים מספיק','תלוי במספר הצפיות'],ans:0,how:'היעזרו במה שלמדתם על מקורות בלתי תלויים.',why:'מה שסופרים הוא לא כמה פעמים טענה נאמרה, אלא מכמה מקומות נפרדים היא נבדקה. עשרה סרטונים שמצטטים זה את זה הם הד של מקור אחד. אורך וצפיות לא משנים את זה.'},
+{s:5,type:'single',topic:'גבולות המסקנה',ctx:'זוכרים את עידו מ"מהמחברת לגרף", שמדד את הדופק של נועה בלבד והסיק מסקנה על כל בני הנוער? הנה מקרה דומה.<br><br>חוקרת אמריקאית הגיעה לכנס של מאמיני ארץ שטוחה וראיינה שם 30 משתתפים. 29 מהם סיפרו שנחשפו לרעיון לראשונה בסרטונים ביוטיוב.',q:'מה מותר להסיק מהממצא הזה?',opts:['שיוטיוב היה שער הכניסה של רוב המרואיינים בכנס הזה, ולא מעבר לכך','שיוטיוב הוא הגורם לתופעה','שכמעט כל המאמינים בעולם הגיעו מיוטיוב','שום דבר, כי זה רק סקר'],ans:0,how:'שימו לב כמה אנשים רואיינו, ואיפה.',why:'המדגם קטן, והוא כולל רק את מי שבחר להגיע לכנס. לכן אי אפשר להכליל ממנו לכל המאמינים, ואי אפשר לקבוע סיבה. אבל גם "שום דבר" הוא מוגזם: על המרואיינים עצמם למדנו משהו אמיתי. החוקרת עצמה הדגישה שאין להאשים רק את יוטיוב.'},
+{s:5,type:'single',topic:'מי בחר את המקור',ctx:'יוטיוב ורשתות אחרות מציעים לכם סרטונים בעזרת <b>אלגוריתם המלצות</b>: תוכנה שבוחרת מה להציג לכל אחד, לפי מה שהוא צפה בו קודם. בכתבה של מכון דוידסון קראתם איך חיפוש אחד יכול להוביל לדף בית מלא בסרטונים דומים.',q:'מה ההבדל בין מקור שחיפשתם בעצמכם לבין סרטון שהאלגוריתם הגיש לכם?',opts:['האלגוריתם בוחר לפי מה שישאיר אתכם לצפות, לא לפי מה שאמין','אין הבדל, מקור הוא מקור','מקור שהוגש תמיד אמין יותר, כי רבים צפו בו','מקור שהוגש תמיד שקרי'],ans:0,how:'חשבו מה המטרה של מי שבנה את האלגוריתם.',why:'המלצה היא לא חותמת אמינות וגם לא סימן לשקר. היא רק אומרת שהסרטון מחזיק צופים. לכן על מקור שהגיע אליכם לבד כדאי לשאול שאלה נוספת: למה דווקא הוא הגיע אליי?'},
+
+{s:6,type:'open',topic:'חקר עצמאי',ctx:'זו משימת חקר, וכאן כן מחפשים מידע ברשת.<br>1. בחרו עובדה שאתם בטוחים בה ולא ראיתם בעצמכם. למשל: שיש קרח על מאדים, שדינוזאורים חיו כאן, שאור מהיר יותר מקול.<br>2. מצאו שני מקורות שתומכים בה.<br>3. בדקו שהם בלתי תלויים: לא מעתיקים זה מזה, בלי אינטרס משותף.',q:'כתבו: מה העובדה שבחרתם, מהם שני המקורות, ומה כל אחד מהם מוכיח ומה לא.',ph:'העובדה שבחרתי:\nמקור 1, ומה הוא מוכיח:\nמקור 2, ומה הוא מוכיח:\nלמה הם בלתי תלויים:',min:60,how:'כתבו לפי ארבע השורות שבתיבה.'},
+{s:6,type:'open',topic:'קביעה מראש',ctx:'לפני המסע לאנטארקטיקה נקבע מראש איזו תצפית תכריע. עכשיו עשו אותו דבר לעובדה שבחרתם במשימה הקודמת.',q:'איזו תצפית או תוצאה, אם הייתה מתקבלת, הייתה משנה את דעתכם?',ph:'נסו להיות מדויקים: "אם היו מוצאים ש..." או "אם מדידה של... הייתה מראה..."',min:30,how:'משפט או שניים. ככל שהתשובה מדויקת יותר, היא מדעית יותר.'},
+
+{s:7,type:'open',recall:0,slider:'ועכשיו: כמה אתם בטוחים שכדור הארץ עגול?',topic:'חזרה לפתיחה',ctx:'זה מה שכתבתם בתחילת הפעילות, לפני הג\'ירוסקופ, אנטארקטיקה והירח. קראו את זה שוב.',q:'מה הייתם משנים או מוסיפים עכשיו בתשובה שלכם, ולמה?',ph:'מה בתשובה הראשונה שלכם היה מדויק? מה חסר בה?',min:30,how:'הזיזו שוב את המחוון, ואז כתבו.'},
+{s:7,type:'open',topic:'סיכום',ctx:'שאלה אחרונה, והיא שם היחידה כולה. חשבו על הצוות של הג\'ירוסקופ, על קמפנלה באנטארקטיקה ועל הראיות מהירח.',q:'נסחו בשני משפטים משלכם: מה הופך טענה למדעית?',ph:'בלי להעתיק. במילים שהייתם אומרים לחבר או לחברה.',min:30,how:'שני משפטים, במילים שלכם.'}
+];
+
+var SEQ = [];
+STAGES.forEach(function(st, si){
+  SEQ.push({k:'intro', s:si});
+  ITEMS.forEach(function(it, i){ if (it.s === si) SEQ.push({k:'q', i:i}); });
+});
+var SCORED = ITEMS.map(function(it, i){ return (it.type === 'open' || it.type === 'predict') ? -1 : i; }).filter(function(i){ return i >= 0; });
+
+/* ---------- state ---------- */
+function fresh(){ return {name:'', cls:'', step:-1, a:{}, ord:{}, seen:{}}; }
+function load(){ try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a && s.ord) return s; } catch(e){} return fresh(); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+var S = load();
+var app = document.getElementById('app');
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function idx(n){ var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
+function A(i){ if (!S.a[i]) S.a[i] = {v:null, done:false, ok:false}; return S.a[i]; }
+function doneCount(){ var n = 0; ITEMS.forEach(function(it, i){ if (S.a[i] && S.a[i].done) n++; }); return n; }
+
+/* ---------- screens ---------- */
+function cover(){
+  return '<div class="screen cover"><div class="card">' +
+  '<div class="unit">מבוא למדעים · יחידה 4 · משמעות המושג "מדעי": מדע, פסאודו-מדע, ראיות ומקורות</div>' +
+  '<h1>מה הופך טענה למדעית?</h1>' + ILLUS[3] +
+  '<p class="lede">חקירה אחת, שלושה סיפורים אמיתיים, ושאלה שתלווה אתכם עד הסוף:<br><b>מה היה צריך לקרות כדי שתשנו את דעתכם?</b></p>' +
+  '<form onsubmit="return start()"><div class="two"><div><label for="nm">שם מלא</label><input type="text" id="nm" autocomplete="name" value="' + esc(S.name) + '" oninput="nameIn()"></div>' +
+  '<div><label for="cl">כיתה</label><input type="text" id="cl" value="' + esc(S.cls) + '" oninput="nameIn()"></div></div>' +
+  '<div class="row"><span class="hint">ההתקדמות נשמרת בדפדפן הזה, ואפשר לחזור ולהמשיך.</span><button class="btn" id="go"' + (S.name.trim().length < 2 ? ' disabled' : '') + '>יוצאים לדרך</button></div></form>' +
+  '<div class="who">רוני רובן · ויצו נהלל · נובמבר 2026 · תשפ״ז</div></div></div>';
+}
+function nameIn(){ S.name = document.getElementById('nm').value; S.cls = document.getElementById('cl').value; save(); document.getElementById('go').disabled = S.name.trim().length < 2; }
+function start(){ if (S.name.trim().length < 2) return false; S.step = 0; save(); render(); return false; }
+
+function topbar(si){
+  var d = doneCount(), pct = Math.round(100 * d / ITEMS.length);
+  var dots = STAGES.map(function(_, k){ return '<span class="' + (k < si ? 'done' : k === si ? 'cur' : '') + '"></span>'; }).join('');
+  return '<div class="top"><div class="l1"><span><b>שלב ' + (si + 1) + ' מתוך ' + STAGES.length + '</b> · ' + STAGES[si].t + '</span>' +
+  '<button class="back" onclick="back()">חזרה צעד אחד</button></div>' +
+  '<div class="bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div><div class="dots">' + dots + '</div></div>';
+}
+function intro(si, still){
+  var st = STAGES[si], locked = st.gate && !S.seen[si], link = '';
+  if (st.link) link = '<a class="link' + (S.seen[si] ? ' seen' : '') + '" href="' + st.link.url + '" target="_blank" rel="noopener" onclick="seen(' + si + ')"><span class="ic">' + st.link.ic + '</span><span><b>' + st.link.title + '</b><small>' + st.link.desc + '</small></span></a>';
+  else link = '<span class="hint">' + (st.hint || 'קראתם? השאלות מחכות לכם.') + '</span>';
+  return '<div class="screen' + (still ? ' still' : '') + '">' + topbar(si) + '<div class="card"><div class="kicker">שלב ' + (si + 1) + '</div><h2>' + st.t + '</h2>' + ILLUS[si] + st.html +
+  '<div class="row">' + link + '<button class="btn" onclick="next()"' + (locked ? ' disabled title="פתחו קודם את הקישור"' : '') + '>' + (locked ? 'קודם קוראים' : 'ממשיכים') + '</button></div></div></div>';
+}
+function seen(si){ S.seen[si] = true; save(); setTimeout(function(){ render(true); }, 50); }
+
+function ready(i){
+  var it = ITEMS[i], v = A(i).v;
+  if (it.type === 'single' || it.type === 'predict') return v !== null;
+  if (it.type === 'multi') return v && v.length > 0;
+  if (it.type === 'num') return v !== null && v !== '';
+  if (it.type === 'order') return true;
+  if (it.type === 'sort') return v && it.rows.every(function(_, j){ return v[j] === 0 || v[j] === 1; });
+  if (it.type === 'open') return v && (v.t || '').trim().length >= (it.min || 15);
+  return false;
+}
+function question(i, still){
+  var it = ITEMS[i], a = A(i), h = '', hint = '';
+  if (it.type === 'single' || it.type === 'predict' || it.type === 'multi'){
+    if (!S.ord[i]) { S.ord[i] = shuffle(idx(it.opts.length)); save(); }
+    var multi = it.type === 'multi';
+    if (multi && !a.v) a.v = [];
+    hint = multi ? 'אפשר לסמן יותר מתשובה אחת.' : (it.type === 'predict' ? 'אין כאן תשובה נכונה. נחשו.' : 'בחרו תשובה אחת.');
+    h = '<div class="opts">' + S.ord[i].map(function(j){
+      var sel = multi ? a.v.indexOf(j) >= 0 : a.v === j, c = sel ? ' sel' : '', mk = '';
+      if (a.done && it.type !== 'predict'){
+        var right = multi ? it.ans.indexOf(j) >= 0 : it.ans === j;
+        if (right) { c = ' ok'; mk = '✓'; } else if (sel) { c = ' bad'; mk = '✗'; } else c = '';
+      }
+      return '<button class="opt' + (multi ? ' sq' : '') + c + '" onclick="pick(' + i + ',' + j + ')"' + (a.done ? ' disabled' : '') + '><span class="mk">' + mk + '</span><span>' + it.opts[j] + '</span></button>';
+    }).join('') + '</div>';
+  } else if (it.type === 'num'){
+    hint = 'הקלידו מספר.';
+    h = '<div class="row" style="justify-content:flex-start;margin-top:0"><input type="number" id="num" inputmode="decimal" value="' + (a.v === null ? '' : esc(a.v)) + '" oninput="setNum(' + i + ',this.value)"' + (a.done ? ' disabled' : '') + '><span>' + it.unit + '</span></div>';
+  } else if (it.type === 'order'){
+    if (!a.v){ var o; do { o = shuffle(idx(it.items.length)); } while (o.every(function(x, k){ return x === k; })); a.v = o; save(); }
+    hint = 'הזיזו את השורות עם החצים.';
+    h = '<ol class="ord">' + a.v.map(function(x, k){
+      var c = a.done ? (x === k ? ' class="ok"' : ' class="bad"') : '';
+      return '<li' + c + '><span>' + it.items[x] + '</span>' + (a.done ? '' : '<button class="mv" aria-label="למעלה" onclick="mv(' + i + ',' + k + ',-1)"' + (k === 0 ? ' disabled' : '') + '>▲</button><button class="mv" aria-label="למטה" onclick="mv(' + i + ',' + k + ',1)"' + (k === a.v.length - 1 ? ' disabled' : '') + '>▼</button>') + '</li>';
+    }).join('') + '</ol>';
+    if (a.done && !a.ok) h += '<p style="margin-top:10px"><b>הסדר הנכון:</b> ' + it.items.join(' ← ') + '</p>';
+  } else if (it.type === 'sort'){
+    if (!a.v) a.v = {};
+    hint = 'בחרו קטגוריה לכל משפט.';
+    h = it.rows.map(function(r, j){
+      var c = a.done ? (a.v[j] === r[1] ? ' ok' : ' bad') : '';
+      return '<div class="srow' + c + '"><span>' + r[0] + '</span><span class="pick">' + it.cats.map(function(cat, k){
+        return '<button class="chip' + (a.v[j] === k ? ' sel' : '') + '" onclick="setCat(' + i + ',' + j + ',' + k + ')"' + (a.done ? ' disabled' : '') + '>' + cat + '</button>';
+      }).join('') + '</span>' + (a.done ? '<span class="right">' + it.cats[r[1]] + ': ' + r[2] + '</span>' : '') + '</div>';
+    }).join('');
+  } else if (it.type === 'open'){
+    if (!a.v) a.v = {n:50, t:''};
+    hint = 'אין כאן תשובה נכונה אחת. כתבו כמה משפטים.';
+    if (it.recall !== undefined && S.a[it.recall] && S.a[it.recall].v)
+      h += '<div class="recall"><small>מה שכתבתם בהתחלה (הייתם בטוחים ב-' + S.a[it.recall].v.n + ' מתוך 100)</small>' + esc(S.a[it.recall].v.t) + '</div>';
+    if (it.slider) h += '<label for="sl">' + it.slider + '</label><div class="slv" id="slv">' + a.v.n + '</div><input type="range" id="sl" min="0" max="100" value="' + a.v.n + '" oninput="setSl(' + i + ',this.value)"><div class="sl"><span>בכלל לא</span><span>לגמרי</span></div>';
+    h += (it.slider ? '<label for="ta">' + it.q + '</label>' : '') + '<textarea id="ta" placeholder="' + esc(it.ph || '') + '" oninput="setTxt(' + i + ',this.value)">' + esc(a.v.t) + '</textarea>';
+  }
+  if (it.how) hint = it.how;
+  var foot;
+  if (it.type === 'open') foot = '<div class="row"><span class="hint">' + hint + '</span><button class="btn" id="go" onclick="keep(' + i + ')"' + (ready(i) ? '' : ' disabled') + '>שומרים וממשיכים</button></div>';
+  else if (!a.done) foot = '<div class="row"><span class="hint">' + hint + '</span><button class="btn" id="go" onclick="check(' + i + ')"' + (ready(i) ? '' : ' disabled') + '>' + (it.type === 'predict' ? 'מה קרה באמת?' : 'בדיקה') + '</button></div>';
+  else {
+    var cls = it.type === 'predict' ? 'info' : (a.ok ? 'good' : 'miss');
+    var ttl = it.type === 'predict' ? 'מה קרה באמת' : (a.ok ? 'נכון!' : 'לא בדיוק');
+    foot = '<div class="fb ' + cls + '"><div><b>' + ttl + '</b><p>' + (it.reveal || it.why) + '</p></div><button class="btn" onclick="next()">ממשיכים</button></div>';
+  }
+  var showQ = !(it.type === 'open' && it.slider);
+  return '<div class="screen' + (still ? ' still' : '') + '">' + topbar(it.s) + '<div class="card" id="qc"><span class="topic">' + it.topic + '</span>' +
+    (it.ctx ? '<div class="ctx"><small class="lbl">רקע</small>' + it.ctx + '</div>' : '') + (showQ ? '<div class="q">' + it.q + '</div>' : '') + h + foot + '<details class="again"><summary>לקרוא שוב את ההסבר של השלב</summary>' + STAGES[it.s].html + '</details></div></div>';
+}
+function pick(i, j){ var it = ITEMS[i], a = A(i); if (a.done) return;
+  if (it.type === 'multi'){ var p = a.v.indexOf(j); if (p >= 0) a.v.splice(p, 1); else a.v.push(j); } else a.v = j;
+  save(); render(true); }
+function setNum(i, v){ A(i).v = v; save(); document.getElementById('go').disabled = !ready(i); }
+function setSl(i, v){ A(i).v.n = +v; save(); document.getElementById('slv').textContent = v; }
+function setTxt(i, v){ A(i).v.t = v; save(); document.getElementById('go').disabled = !ready(i); }
+function setCat(i, j, k){ var a = A(i); if (a.done) return; a.v[j] = k; save(); render(true); }
+function mv(i, k, d){ var a = A(i); if (a.done) return; var t = a.v[k]; a.v[k] = a.v[k + d]; a.v[k + d] = t; save(); render(true); }
+function keep(i){ if (!ready(i)) return; A(i).done = true; save(); next(); }
+function check(i){
+  if (!ready(i)) return;
+  var it = ITEMS[i], a = A(i), ok = false;
+  if (it.type === 'single') ok = a.v === it.ans;
+  else if (it.type === 'multi') ok = a.v.length === it.ans.length && it.ans.every(function(x){ return a.v.indexOf(x) >= 0; });
+  else if (it.type === 'num') ok = Math.abs(parseFloat(a.v) - it.ans) < 0.01;
+  else if (it.type === 'order') ok = a.v.every(function(x, k){ return x === k; });
+  else if (it.type === 'sort') ok = it.rows.every(function(r, j){ return a.v[j] === r[1]; });
+  else if (it.type === 'predict') ok = true;
+  a.done = true; a.ok = ok; save(); render(true);
+  var c = document.getElementById('qc'); if (c && it.type !== 'predict') c.classList.add(ok ? 'pop' : 'shake');
+}
+function next(){ S.step++; save(); render(); window.scrollTo(0, 0); }
+function back(){ if (S.step > -1){ S.step--; save(); render(); window.scrollTo(0, 0); } }
+
+function score(){ var c = 0; SCORED.forEach(function(i){ if (S.a[i] && S.a[i].ok) c++; }); return Math.round(100 * c / SCORED.length); }
+function result(){
+  var sc = score(), pass = sc >= PASS, C = 2 * Math.PI * 80, col = pass ? 'var(--laser)' : 'var(--bad)';
+  var miss = []; SCORED.forEach(function(i){ if (!(S.a[i] && S.a[i].ok) && miss.indexOf(ITEMS[i].topic) < 0) miss.push(ITEMS[i].topic); });
+  var opens = ''; ITEMS.forEach(function(it, i){ if (it.type === 'open' && S.a[i] && S.a[i].v) opens += '<div class="ans"><small>' + it.q + '</small>' + esc(S.a[i].v.t) + '</div>'; });
+  var b = S.a[0] && S.a[0].v ? S.a[0].v.n : '-', e = S.a[22] && S.a[22].v ? S.a[22].v.n : '-';
+  return '<div class="screen res"><div class="card"><div class="unit">מבוא למדעים · יחידה 4 · מה הופך טענה למדעית?</div><h2>' + esc(S.name) + (S.cls ? ' · ' + esc(S.cls) : '') + '</h2>' +
+  '<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="ציון ' + sc + '"><circle cx="100" cy="100" r="80" fill="none" stroke="#33407f" stroke-width="14"/><circle cx="100" cy="100" r="80" fill="none" stroke="' + col + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - sc / 100)) + '" transform="rotate(-90 100 100)"/><text x="100" y="122" text-anchor="middle">' + sc + '</text></svg>' +
+  '<h3>הביטחון שלכם שכדור הארץ עגול</h3><p>בהתחלה: ' + b + ' מתוך 100. בסוף: ' + e + ' מתוך 100.</p>' +
+  (miss.length ? '<h3>נושאים שכדאי לחזור אליהם</h3><ul>' + miss.map(function(m){ return '<li>' + m + '</li>'; }).join('') + '</ul>' : '') +
+  '<h3>מה שכתבתם</h3>' + opens +
+  '<div class="row"><span class="hint">צלמו את הסיכום והגישו אותו למטלה בקורס ב-<bdi class="nowrap">Google Classroom</bdi>.</span><button class="btn ghost" onclick="resetAll()">התחל מחדש</button></div></div></div>';
+}
+function resetAll(){ if (confirm('למחוק את כל התשובות ולהתחיל מחדש?')){ try { localStorage.removeItem(KEY); } catch(e){} S = fresh(); render(); } }
+
+function render(still){
+  var h;
+  if (S.step < 0) h = cover();
+  else if (S.step >= SEQ.length) h = result();
+  else { var x = SEQ[S.step]; h = x.k === 'intro' ? intro(x.s, still) : question(x.i, still); }
+  var ae = document.activeElement, keep = ae && ae.id === 'ta';
+  app.innerHTML = h;
+  if (S.step >= SEQ.length && !still && score() >= PASS) confetti();
+}
+
+function confetti(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('conf'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight;
+  var cols = ['#ff8a3d', '#ffc15a', '#3fe0c5', '#f3ecd9'], P = [], t0 = Date.now();
+  for (var i = 0; i < 140; i++) P.push({x:Math.random() * W, y:-20 - Math.random() * H * .5, vx:(Math.random() - .5) * 3, vy:2 + Math.random() * 4, s:5 + Math.random() * 7, r:Math.random() * 6, c:cols[i % 4]});
+  (function f(){
+    x.clearRect(0, 0, W, H);
+    P.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); x.restore(); });
+    if (Date.now() - t0 < 4500) requestAnimationFrame(f); else x.clearRect(0, 0, W, H);
+  })();
+}
+render();
+</script>
+</body>
+</html>
