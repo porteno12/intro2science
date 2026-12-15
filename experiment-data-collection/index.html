@@ -223,7 +223,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center}
 var PASS = 60;                 // pass threshold, percent of the closed questions; the confetti check reads it too
 var SHEET_URL = "https://script.google.com/macros/s/AKfycbyydAEnz9kUqHZMW60Hc6r-tvYrV3xKum9ZHUmQ8_-aAmagRCODZnafirdNxwycj2Cm6A/exec";            // Google Apps Script web app; empty means no collection
 var BUILD_DATE = "דצמבר 2026";
-var REPS = 3, TARGET = 100, METER_SECONDS = 10;
+var REPS = 2, TARGET = 100, METER_SECONDS = 10;
 var PLACES = ["כיתה","מסדרון","חצר","ספרייה","ליד השער","חדר מחשבים"];
 
 /* ---------- illustrations ---------- */
@@ -283,7 +283,7 @@ var EXPS = {
   proto:[["לאיזו רשת הטלפון מחובר",["הרשת האלחוטית של בית הספר","רשת סלולרית"]],["איך מחזיקים את הטלפון",["ביד, בגובה החזה","מונח על משטח"]]],
   how:["בטלפון שמודד פותחים את אתר הבדיקה. הוא מתחיל למדוד לבד.",
        "מחכים עד שהמספר מפסיק להשתנות, וכותבים אותו בשורה המתאימה בטבלה.",
-       "לפני המדידה הבאה מרעננים את האתר. לא זזים מהנקודה עד שגומרים בה שלוש מדידות."]}
+       "לפני המדידה הבאה מרעננים את האתר. לא זזים מהנקודה עד שגומרים בה שתי מדידות."]}
 };
 
 /* ---------- measuring tools: verified store links, all free ---------- */
@@ -349,7 +349,7 @@ var QS = {
  q35:{topic:"נתונים גולמיים", type:"single",
   ctx:function(){return "הדף שמר כל מדידה שהקלדתם, אחת אחת. הוא יכול היה לשמור רק את הממוצעים ולחסוך מקום.";},
   q:"למה שומרים כל מדידה, ולא רק את הממוצעים?",
-  opts:["כי מהמדידות אפשר לחשב מחדש כל ממוצע ולאתר טעות, ומממוצע אי אפשר לחזור אל המדידות","כי ממוצע של שלוש מדידות אינו נחשב נתון","כי כך הטבלה ארוכה יותר ונראית רצינית יותר","כי בלי כל המדידות אי אפשר לשרטט גרף"],
+  opts:["כי מהמדידות אפשר לחשב מחדש כל ממוצע ולאתר טעות, ומממוצע אי אפשר לחזור אל המדידות","כי ממוצע של שתי מדידות אינו נחשב נתון","כי כך הטבלה ארוכה יותר ונראית רצינית יותר","כי בלי כל המדידות אי אפשר לשרטט גרף"],
   exp:"המדידות עצמן הן הנתונים הגולמיים, והממוצע הוא רק סיכום שלהן. אם מתגלה מדידה שהופרעה, אפשר לחשב ממוצע חדש בלעדיה. מי ששמר רק את הממוצע כבר לא יכול לדעת מה הסתתר בתוכו."},
  q36:{topic:"מספר על המסך", type:"tf", ans:false,
   ctx:function(){return "אפליקציות מדידה מציגות מספרים חדים וברורים, לפעמים עם ספרות אחרי הנקודה. זה נראה משכנע מאוד.";},
@@ -385,6 +385,13 @@ function stationOf(id){
   return 3;
 }
 function initData(){S.d=conds().map(function(){var r=[];for(var i=0;i<REPS;i++)r.push({v:"",b:"",a:"",x:false});return r;});}
+function used(c){return c.v!==""||c.b!==""||c.a!=="";}
+function fitData(){
+  S.d=S.d.map(function(row){
+    var keep=row.filter(function(c,i){return i<REPS||used(c);});
+    while(keep.length<REPS)keep.push({v:"",b:"",a:"",x:false});
+    return keep;});
+}
 function num(x){return x!==""&&x!=null&&isFinite(Number(x));}
 function cellVal(c){if(S.exp==="steps"){return num(c.b)&&num(c.a)&&Number(c.a)>=Number(c.b)?Number(c.a)-Number(c.b):null;}return num(c.v)&&Number(c.v)>=0?Number(c.v):null;}
 function avg(ci){var v=S.d[ci].map(cellVal).filter(function(x){return x!==null;});if(!v.length)return null;return Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10;}
@@ -521,15 +528,15 @@ function scrProto(){
 }
 
 function scrCollect(){
-  var e=E(),cs=conds();if(S.d.length!==cs.length)initData();
+  var e=E(),cs=conds();if(S.d.length!==cs.length)initData();else{fitData();save();}
   var st=S.exp==="steps";
-  var body=ART.collect+'<div class="kicker">אוספים נתונים</div><p class="prompt">'+(st?"שלוש הליכות בכל מצב.":"שלוש מדידות בכל מקום.")+'</p>'+
+  var body=ART.collect+'<div class="kicker">אוספים נתונים</div><p class="prompt">'+(st?"שתי הליכות בכל מצב.":"שתי מדידות בכל מקום.")+'</p>'+
     '<div class="ctx">עכשיו זה אמיתי: כל מספר שתכתבו כאן נכנס לנתונים שלכם. עובדים לפי הנוהל שקבעתם, ובודקים כל שורה מיד אחרי שמקלידים אותה.</div>'+
     '<details><summary class="how" style="cursor:pointer">איך מודדים, ובמה? תזכורת</summary><ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol>'+toolsHTML()+'</details>'+instHTML();
   cs.forEach(function(cn,ci){
     if(ci===1&&S.n2&&!st)body+='<p class="swap">מתחלפים בתפקידים: מי שמדד עכשיו רושם.</p>';
     body+='<div class="cond"><h3>'+esc(cn)+'</h3>';
-    for(var r=0;r<REPS;r++){var c=S.d[ci][r],id=ci+"_"+r;
+    for(var r=0;r<S.d[ci].length;r++){var c=S.d[ci][r],id=ci+"_"+r;
       body+=st?'<div class="mrow st"><span class="n">'+(r+1)+'</span><input type="number" inputmode="numeric" min="0" placeholder="לפני" aria-label="'+esc(cn)+', הליכה '+(r+1)+', לפני" data-f="b" data-id="'+id+'" value="'+esc(c.b)+'"><input type="number" inputmode="numeric" min="0" placeholder="אחרי" aria-label="'+esc(cn)+', הליכה '+(r+1)+', אחרי" data-f="a" data-id="'+id+'" value="'+esc(c.a)+'"><span class="res"><span id="res'+id+'"></span><label class="chk"><input type="checkbox" data-f="x" data-id="'+id+'"'+(c.x?" checked":"")+'>משהו הפריע</label></span></div>'
        :'<div class="mrow"><span class="n">'+(r+1)+'</span><input type="number" inputmode="decimal" step="any" min="0" placeholder="'+esc(e.short)+'" aria-label="'+esc(cn)+', מדידה '+(r+1)+'" data-f="v" data-id="'+id+'" value="'+esc(c.v)+'"><label class="chk"><input type="checkbox" data-f="x" data-id="'+id+'"'+(c.x?" checked":"")+'>משהו הפריע</label></div>';}
     body+='</div>';});
@@ -552,8 +559,8 @@ function barsHTML(){
     (S.exp==="steps"?'<div class="brow"><span class="bl">ספירה ביד</span><span class="bt"><i style="width:'+(100*TARGET/mx)+'%;background:var(--lime)"></i></span><span class="bv">'+TARGET+'</span></div>':"")+'</div>';
 }
 function tableHTML(){
-  var cs=conds(),h="<table><thead><tr><th></th>";for(var r=0;r<REPS;r++)h+="<th>"+(r+1)+"</th>";h+="<th>ממוצע</th></tr></thead><tbody>";
-  cs.forEach(function(c,i){h+="<tr><th>"+esc(c)+"</th>"+S.d[i].map(function(x){return '<td'+(x.x?' class="flag"':"")+'>'+cellVal(x)+(x.x?"*":"")+"</td>";}).join("")+"<td><b>"+avg(i)+"</b></td></tr>";});
+  var cs=conds(),w=Math.max.apply(null,S.d.map(function(r){return r.length;})),h="<table><thead><tr><th></th>";for(var r=0;r<w;r++)h+="<th>"+(r+1)+"</th>";h+="<th>ממוצע</th></tr></thead><tbody>";
+  cs.forEach(function(c,i){h+="<tr><th>"+esc(c)+"</th>"+S.d[i].map(function(x){return '<td'+(x.x?' class="flag"':"")+'>'+cellVal(x)+(x.x?"*":"")+"</td>";}).join("")+new Array(w-S.d[i].length+1).join("<td></td>")+"<td><b>"+avg(i)+"</b></td></tr>";});
   return h+"</tbody></table>"+(S.d.some(function(r){return r.some(function(x){return x.x;});})?'<p class="small muted">* מדידה שסימנתם שמשהו הפריע בה.</p>':"");
 }
 function topCond(){var cs=conds(),b=0;cs.forEach(function(c,i){if(avg(i)>avg(b))b=i;});return cs[b];}
@@ -563,7 +570,7 @@ function guessLine(){
   return "ניחשתם ש"+w+" יהיה: "+esc(S.guess)+". לפי המדידות שלכם: "+esc(topCond())+".";
 }
 function scrData(){
-  frame("data",'<div class="kicker">הנתונים שלנו</div><p class="prompt">זה מה שאספתם.</p><p class="how">'+esc(E().unit)+'. הפס מראה את הממוצע של שלוש המדידות.</p>'+barsHTML()+tableHTML()+
+  frame("data",'<div class="kicker">הנתונים שלנו</div><p class="prompt">זה מה שאספתם.</p><p class="how">'+esc(E().unit)+'. הפס מראה את הממוצע של המדידות בכל שורה.</p>'+barsHTML()+tableHTML()+
     '<div class="ctx">'+guessLine()+'</div><p>עכשיו כמה שאלות על הדרך שבה הנתונים האלה נאספו.</p>');
   curOK=function(){return true;};refresh();
 }
