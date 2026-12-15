@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יוצאים למדוד · יחידה 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Identity: field kit. Sand paper, ink outlines with hard sticker shadows, violet for the instrument, lime for the one primary action. */
+:root{
+  --sand:#F3EEE3; --paper:#FFFDF8; --ink:#1E1A2B; --muted:#5F5A70; --line:#D9D2C3;
+  --violet:#5B3DF5; --violet-soft:#E9E4FF; --lime:#C6F432; --sun:#FFC83D;
+  --ok:#0E8F5B; --ok-soft:#DDF6E9; --bad:#D93A40; --bad-soft:#FDE7E8;
+  --display:"Fredoka","Arial Rounded MT Bold","Arial",sans-serif; --body:"Noto Sans Hebrew","Arial",sans-serif;
+  --r:20px; --ease:cubic-bezier(.2,.9,.25,1.15); --soft:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--sand);min-height:100vh;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 60px;display:grid;gap:14px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.nowrap{white-space:nowrap}
+.screen{display:grid;gap:14px;animation:rise .45s var(--soft) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{0%{transform:scale(.96)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(7px)}40%{transform:translateX(-7px)}60%{transform:translateX(5px)}80%{transform:translateX(-4px)}}
+
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:clamp(18px,4.5vw,28px);display:grid;gap:14px;box-shadow:5px 5px 0 var(--ink);min-width:0}
+.kicker{font-family:var(--display);font-weight:600;color:var(--violet);font-size:.95rem;letter-spacing:.02em}
+.cover h1{font-size:clamp(2.6rem,11vw,4.2rem)}
+.lede{font-size:1.08rem;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.credit{color:var(--muted);font-size:.92rem}
+
+label.f{display:grid;gap:4px;font-weight:600}
+input[type=text],input[type=number],textarea{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical}
+input:disabled,textarea:disabled{background:var(--sand);opacity:1;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+
+.btn{font-family:var(--display);font-weight:600;font-size:1.1rem;border:2px solid var(--ink);border-radius:14px;padding:11px 24px;background:var(--paper);transition:transform .15s var(--soft),box-shadow .15s var(--soft),opacity .2s}
+.btn.primary{background:var(--lime);box-shadow:4px 4px 0 var(--ink)}
+.btn.primary:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.text{border-color:transparent;background:transparent;color:var(--muted);font-family:var(--body);font-size:1rem;padding:10px 6px}
+.btn.sm{font-size:.98rem;padding:7px 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.top[hidden]{display:none}
+.top{position:sticky;top:8px;z-index:5;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:9px 14px;display:grid;gap:7px}
+.top .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.top .stn{font-family:var(--display);font-weight:600}
+.top .cnt{color:var(--muted);font-size:.88rem;font-weight:600}
+.bar{height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--violet);transform-origin:right;transform:scaleX(0);transition:transform .6s var(--soft)}
+
+.ctx{background:var(--violet-soft);border-radius:14px;padding:11px 14px;font-size:.98rem}
+.how{font-size:.92rem;color:var(--muted);font-weight:600}
+.prompt{font-size:1.22rem;font-weight:700;line-height:1.4;text-wrap:pretty}
+.steps{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.steps li::marker{font-family:var(--display);font-weight:700;color:var(--violet)}
+
+/* choice cards */
+.pick{display:grid;gap:12px}
+.pcard{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;text-align:start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.pcard:hover{transform:translateY(-2px)}
+.pcard.sel{background:var(--violet-soft);box-shadow:4px 4px 0 var(--violet)}
+.pcard b{font-family:var(--display);font-size:1.2rem;display:block}
+.pcard span{font-size:.95rem;color:var(--muted);display:block;line-height:1.45}
+.pcard svg{width:76px;height:76px}
+
+/* options */
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:11px 14px;line-height:1.5;transition:transform .18s var(--ease),background .2s}
+.opt:not(:disabled):hover{transform:translateX(-3px);background:var(--violet-soft)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.ok{background:var(--ok-soft);border-color:var(--ok);animation:pop .45s var(--ease)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad);animation:shake .4s}
+.opt.missed{border-color:var(--ok);border-style:dashed}
+.srow{display:grid;gap:8px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+.srow.ok{border-color:var(--ok);background:var(--ok-soft);animation:pop .45s var(--ease)}
+.srow.bad{border-color:var(--bad);background:var(--bad-soft);animation:shake .4s}
+.srow .why{font-size:.93rem;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{border:2px solid var(--ink);border-radius:999px;padding:3px 13px;font-weight:600;font-size:.94rem;background:#fff;cursor:pointer;transition:background .2s,color .2s}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--paper)}
+.seg label:has(input:focus-visible){outline:3px solid var(--violet);outline-offset:2px}
+.seg label:has(input:disabled){cursor:default}
+.grp{display:grid;gap:6px}
+.grp>b{font-weight:700}
+.fb{border-radius:14px;padding:12px 14px;display:grid;gap:4px;animation:rise .4s var(--soft) both}
+.fb.good{background:var(--ok-soft)} .fb.warn{background:var(--bad-soft)}
+.fb b{font-family:var(--display);font-weight:600;font-size:1.08rem}
+.fb.good b{color:var(--ok)} .fb.warn b{color:var(--bad)}
+.need{color:var(--bad);font-weight:700}
+
+/* instrument */
+.inst{border:2px solid var(--ink);border-radius:18px;background:var(--ink);color:var(--paper);padding:14px;display:grid;gap:10px;justify-items:center;text-align:center}
+.inst .lab{font-family:var(--display);font-weight:600;color:var(--lime)}
+.inst .read{font-family:var(--display);font-weight:700;font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.inst .sub{font-size:.9rem;color:#CFC9E6}
+.tap{width:150px;height:150px;border-radius:50%;border:4px solid var(--paper);background:var(--violet);color:#fff;font-family:var(--display);font-weight:700;font-size:1.25rem;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
+.tap:active{transform:scale(.94)}
+.tap.done{background:var(--lime);color:var(--ink);animation:pop .5s var(--ease)}
+.inst .btn{background:var(--paper);color:var(--ink)}
+.inst a{color:var(--lime);font-weight:700}
+.meter{width:100%;height:16px;border-radius:999px;background:#3A3550;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(270deg,var(--lime),var(--sun));transform-origin:right;transform:scaleX(0);transition:transform .1s linear}
+
+/* data entry */
+.cond{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:12px;display:grid;gap:8px}
+.cond h3{font-size:1.15rem}
+.mrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.mrow.st{grid-template-columns:auto 1fr 1fr}
+.mrow .n{font-family:var(--display);font-weight:600;color:var(--violet);min-width:1.2em}
+.mrow input[type=number]{padding:7px 9px}
+.chk{display:flex;align-items:center;gap:5px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.chk input{width:18px;height:18px;accent-color:var(--violet)}
+.mrow .res{grid-column:2/-1;font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.swap{background:var(--sun);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:.95rem}
+
+/* bars */
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(72px,auto) 1fr auto;gap:8px;align-items:center}
+.brow .bl{font-weight:600;font-size:.95rem}
+.brow .bt{height:20px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
+.brow .bt i{display:block;height:100%;width:100%;background:var(--violet);transform-origin:right;animation:grow .8s var(--soft) both}
+.brow .bv{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;min-width:3ch;text-align:end}
+@keyframes grow{from{transform:scaleX(0)}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border-bottom:1.5px solid var(--line);padding:5px 6px;text-align:start}
+th{font-weight:700}
+td.flag{color:var(--bad);font-weight:700}
+
+/* summary */
+.sum{gap:7px;padding:14px 16px}
+.sum .kicker{font-size:.82rem}
+.sum h2{font-size:1.35rem}
+.sum .meta{font-size:.8rem;color:var(--muted);line-height:1.4}
+.sum table{font-size:.84rem}
+.sum th,.sum td{padding:2px 5px}
+.sum .small{font-size:.76rem}
+.score{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.ring{width:50px;height:50px;border-radius:50%;border:4px solid var(--ok);display:grid;place-content:center;font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1;flex:none}
+.ring.low{border-color:var(--bad)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{background:var(--bad-soft);color:var(--bad);border-radius:999px;padding:0 9px;font-size:.76rem;font-weight:700}
+.ans{font-size:.82rem;line-height:1.4;border-inline-start:4px solid var(--violet);padding-inline-start:8px}
+.ans b{display:block}
+.submit{background:var(--sun);border:2px solid var(--ink);border-radius:12px;padding:7px 12px;font-weight:600;font-size:.86rem;line-height:1.4}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+footer{font-size:.85rem;color:var(--muted);text-align:center}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff}.top,.nav,#confetti{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div><footer>רוני רובן, ויצו נהלל · תשפ"ז</footer></div>
+<canvas id="confetti" hidden></canvas>
+
+<script>
+(function(){
+"use strict";
+var PASS = 60;                 // pass threshold, percent of the closed questions; the confetti check reads it too
+var BUILD_DATE = "דצמבר 2026";
+var REPS = 3, TARGET = 100, METER_SECONDS = 10;
+var PLACES = ["כיתה","מסדרון","חצר","ספרייה","ליד השער","חדר מחשבים"];
+
+/* ---------- illustrations ---------- */
+var IC = {
+ steps:'<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="24" y="8" width="28" height="48" rx="6" fill="#fff" stroke="#1E1A2B" stroke-width="3"/><path d="M30 34h4l3-8l4 14l3-6h4" fill="none" stroke="#5B3DF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="66" rx="8" ry="4.5" fill="#5B3DF5"/><ellipse cx="40" cy="70" rx="8" ry="4.5" fill="#C6F432" stroke="#1E1A2B" stroke-width="2"/><ellipse cx="60" cy="64" rx="8" ry="4.5" fill="#5B3DF5"/></svg>',
+ noise:'<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="30" y="8" width="16" height="34" rx="8" fill="#5B3DF5" stroke="#1E1A2B" stroke-width="3"/><path d="M22 34a16 16 0 0 0 32 0M38 50v12M28 64h20" fill="none" stroke="#1E1A2B" stroke-width="3" stroke-linecap="round"/><path d="M10 22q-5 10 0 20M66 22q5 10 0 20" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/></svg>',
+ net:'<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M10 30a40 40 0 0 1 56 0M20 41a26 26 0 0 1 36 0M30 52a12 12 0 0 1 16 0" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="62" r="5" fill="#C6F432" stroke="#1E1A2B" stroke-width="3"/></svg>'
+};
+
+/* ---------- the three experiments ---------- */
+var EXPS = {
+ steps:{name:"מד הצעדים", ask:"האם הטלפון סופר צעדים נכון, כשהוא בכיס וכשהוא ביד?",
+  blurb:"הולכים 100 צעדים, סופרים אותם בשקט במונה שבדף, ובודקים כמה ספר הטלפון.",
+  needs:"צריך טלפון אחד עם אפליקציית בריאות שסופרת צעדים.",
+  unit:"צעדים שהטלפון ספר", short:"צעדים", conds:["הטלפון בכיס","הטלפון ביד"], appHint:"למשל: בריאות",
+  measured:"מספר הצעדים שהטלפון ספר",
+  guessQ:"מתוך 100 צעדים אמיתיים, כמה לדעתכם הטלפון יספור כשהוא בכיס?",
+  proto:[["באיזה כיס הטלפון",["קדמי ימני","קדמי שמאלי","אחורי"]],["איפה הולכים",["במסדרון","בחצר","בכיתה"]],["איך מחזיקים אותו במצב השני",["ביד שמתנדנדת","ביד צמודה לגוף"]]],
+  how:["בטלפון שמודד פותחים את אפליקציית הבריאות וכותבים כאן כמה צעדים היא מציגה עכשיו, בשדה \"לפני\".",
+       "אחד או אחת מכם הולכים בקצב רגיל עם הטלפון. השני או השנייה הולכים לצידם ומקישים על המונה בכל צעד. בלי לספור בקול.",
+       "כשהמונה מגיע ל־100, עוצרים. מחכים כמה שניות, מרעננים את האפליקציה וכותבים את המספר החדש בשדה \"אחרי\"."]},
+ noise:{name:"מד הרעש", ask:"איזה מקום בבית הספר הכי רועש בזמן שיעור?",
+  blurb:"מודדים רעש בשלושה מקומות בעזרת מד שבנוי בתוך הדף, בלי להתקין כלום.",
+  needs:"הדף יבקש רשות להשתמש במיקרופון. נכנסים למקומות בשקט, שיעורים מתקיימים.",
+  unit:"עוצמת רעש יחסית, מ־0 עד 100", short:"עוצמה", appHint:"", appDefault:"מד הרעש של הדף",
+  measured:"עוצמת הרעש שנמדדה",
+  guessQ:"איזה משלושת המקומות יהיה לדעתכם הכי רועש?",
+  proto:[["באיזה גובה מחזיקים את הטלפון",["גובה החזה","גובה המותניים","מונח על משטח"]],["לאן פונה המיקרופון",["כלפי מעלה","אל מרכז המקום"]]],
+  how:["עומדים במקום, בלי לדבר, ולוחצים על \"מדידה\". המד מקשיב 10 שניות.",
+       "בסוף המדידה המד מציג מספר. כותבים אותו בשורה המתאימה בטבלה.",
+       "אם מישהו דיבר לידכם או שדלת נטרקה, מסמנים \"משהו הפריע\" ולא מוחקים את המדידה."]},
+ net:{name:"מפת הקליטה", ask:"באיזו נקודה בבית הספר הגלישה הכי מהירה?",
+  blurb:"בודקים מהירות גלישה בשלוש נקודות ומגלים איפה הרשת חזקה ואיפה היא נחלשת.",
+  needs:"צריך טלפון אחד שמחובר לרשת. הבדיקה נעשית באתר חינמי, בלי התקנה.",
+  unit:"מהירות גלישה, מגה־ביט לשנייה", short:"מהירות", appHint:"", appDefault:"אתר fast.com",
+  measured:"מהירות הגלישה שנמדדה",
+  guessQ:"באיזו משלוש הנקודות הגלישה תהיה לדעתכם הכי מהירה?",
+  proto:[["לאיזו רשת הטלפון מחובר",["הרשת האלחוטית של בית הספר","רשת סלולרית"]],["איך מחזיקים את הטלפון",["ביד, בגובה החזה","מונח על משטח"]]],
+  how:["בטלפון שמודד פותחים את אתר הבדיקה. הוא מתחיל למדוד לבד.",
+       "מחכים עד שהמספר מפסיק להשתנות, וכותבים אותו בשורה המתאימה בטבלה.",
+       "לפני המדידה הבאה מרעננים את האתר. לא זזים מהנקודה עד שגומרים בה שלוש מדידות."]}
+};
+
+/* ---------- closed questions; opts[0] is always the correct one, order is shuffled once ---------- */
+var QS = {
+ q27:{topic:"הרצת ניסיון", type:"single",
+  ctx:function(){return "לפני רגע עשיתם מדידת ניסיון אחת. היא לא נכנסה לטבלה, והדף אפילו לא ביקש לרשום אותה.";},
+  q:"למה מדידת הניסיון לא נרשמת בנתונים?",
+  opts:["כי בה מגלים מה לא עובד בנוהל ומתקנים, ומדידה שנעשתה בנוהל אחר אי אפשר להשוות לשאר","כי מדידה ראשונה תמיד יוצאת גבוהה יותר מהמדידות שאחריה","כי הטלפון צריך מדידה אחת כדי להתחמם ולהתחיל לעבוד","כי נתונים נחשבים רק מהמדידה השנייה והלאה"],
+  exp:"הרצת ניסיון נועדה לבדוק את הנוהל, לא את השאלה. בזמן שעשיתם אותה עוד החלטתם איך להחזיק את הטלפון ואיפה לעמוד. מדידה שנעשתה לפני ההחלטות האלה שונה מכל המדידות שבאו אחריה, ולכן היא נשארת בחוץ."},
+ q30:{topic:"סוגי נתונים", type:"classify", cats:["מספר","קטגוריה","כן או לא","טקסט"],
+  ctx:function(){return "בזמן האיסוף רשמתם בדף כמה דברים שונים. לא כולם מאותו סוג: חלקם אפשר לחבר ולחלק, וחלקם רק לספור או לקרוא.";},
+  q:"סווגו כל פריט לסוג הנתון שלו.",
+  rows:function(e){return [[e.measured,0,"זו כמות. אפשר לחשב ממנה ממוצע ולהשוות מי גדול ממי."],
+    ["המקום או המצב שבו מדדתם",1,"זה שם מתוך רשימה קצרה. אי אפשר לחשב ממוצע של מקומות, אבל אפשר לקבץ לפיהם מדידות."],
+    ["האם משהו הפריע למדידה",2,"יש כאן רק שתי תשובות אפשריות. נתון כזה מאפשר לסנן מדידות בלחיצה."],
+    ["ההערה שכתבתם על מה שהשתבש",3,"זה משפט חופשי. אדם יכול לקרוא אותו, אבל אי אפשר לחשב ממנו דבר."],
+    ["הממוצע שהדף חישב",0,"ממוצע הוא מספר, גם כשהוא חושב ולא נמדד ישירות."]];},
+  exp:"סוג הנתון קובע מה מותר לעשות בו אחר כך. ממספרים מחשבים ממוצע, לפי קטגוריות מקבצים, לפי כן או לא מסננים, וטקסט רק קוראים. לכן מחליטים על הסוג כבר כשבונים את הטבלה."},
+ q31:{topic:"טעות בהעתקה", type:"single",
+  ctx:function(){return "החיישן שבטלפון מדד לבד, בלי עזרה. אבל את המספר שהוא הציג קראתם מהמסך והקלדתם לדף בעצמכם.";},
+  q:"איזו טעות יכולה להיכנס בדיוק בשלב הזה?",
+  opts:["קריאה לא נכונה של המסך או הקלדה שגויה, ולכן בודקים כל שורה מיד אחרי שמקלידים","החיישן מודד פחות טוב ברגע שמעתיקים ממנו את המספר","אין טעות אפשרית, כי המספר כבר נמדד ואינו משתנה","הדף משנה את המספר כשהוא מחשב ממנו ממוצע"],
+  exp:"בין החיישן לטבלה עמד אדם, וכל העתקה ביד היא הזדמנות לטעות: ספרה שהתחלפה או מספר שנכתב בשורה הלא נכונה. החיישן עצמו לא מושפע מההעתקה. הדרך להתגונן היא לבדוק את השורה מיד, כשהמספר המקורי עוד מול העיניים."},
+ q32:{topic:"גודל המדידה", type:"single",
+  ctx:function(e,k){return k==="steps"?"בכל הליכה הלכתם 100 צעדים, אף ש־10 צעדים היו חוסכים לכם הרבה זמן.":k==="noise"?"בכל מדידה המד הקשיב 10 שניות שלמות, ולא הסתפק ברגע אחד.":"לטלפון יש גם פסי קליטה בראש המסך, בין אפס לארבעה. בכל זאת מדדתם מהירות במספרים.";},
+  q:function(e,k){return k==="steps"?"למה הולכים 100 צעדים ולא 10?":k==="noise"?"למה מודדים 10 שניות ולא רגע אחד?":"למה לא הסתפקנו בפסי הקליטה?";},
+  opts:function(e,k){return k==="steps"?["כי טעות של צעד או שניים היא חלק גדול ממדידה קצרה וחלק קטן ממדידה ארוכה","כי הטלפון מתחיל לספור רק אחרי הצעד החמישים","כי בעשרה צעדים אי אפשר להגיע מקצה המסדרון ועד קצהו","כי מאה הוא מספר עגול, ונוח יותר לחשב ממנו ממוצע"]
+   :k==="noise"?["כי רעש קופץ מרגע לרגע, ומדידה של רגע אחד תופסת במקרה שיא או שקט","כי המיקרופון צריך עשר שניות כדי להתחיל לעבוד","כי מדידה ארוכה יותר תמיד מציגה מספר גבוה יותר","כי עשר שניות הן הזמן שלוקח לרעש להגיע אל הטלפון"]
+   :["כי חמש דרגות גסות מדי, ושתי נקודות שונות מאוד יכולות להציג אותו מספר פסים","כי פסי הקליטה מופיעים רק כשהטלפון מחובר לחשמל","כי את מספר הפסים אי אפשר לרשום בטבלה","כי מספר הפסים זהה בכל הטלפונים ובכל מקום"];},
+  exp:function(e,k){return k==="steps"?"אם הטלפון מפספס שני צעדים מתוך עשרה, זו טעות של חמישית מהמדידה. אותם שני צעדים מתוך מאה הם כמעט כלום. מדידה גדולה מקטינה את המשקל של כל טעות קטנה."
+   :k==="noise"?"רעש אינו קבוע: כיסא זז, מישהו משתעל, ואז שקט. מדידה של רגע אחד תלויה במזל. עשר שניות נותנות למד לאסוף הרבה רגעים ולהציג את הרמה הכללית."
+   :"פסי קליטה הם סולם של חמש דרגות בלבד. נקודה שבה הגלישה מהירה פי שלושה יכולה להציג אותו מספר פסים כמו נקודה איטית. מדידה במספרים מבחינה בהבדלים שהפסים מסתירים.";}},
+ q33:{topic:"פרטי המדידה", type:"single",
+  ctx:function(){return "בתחילת הדרך הדף ביקש מכם לכתוב את דגם הטלפון ובאיזו אפליקציה או אתר מדדתם, אף שזה לא חלק מהתוצאה.";},
+  q:"בשביל מה רושמים את דגם הטלפון ואת כלי המדידה?",
+  opts:["כי חיישנים ואפליקציות שונים מודדים אחרת, ומי שמשווה בין זוגות צריך לדעת במה נמדד","כדי שהדף יתקן אוטומטית מדידות שנעשו בטלפונים ישנים","כדי לקבוע לאיזה זוג בכיתה יש את התוצאה הנכונה","כי בלי דגם הטלפון אי אפשר לחשב ממוצע"],
+  exp:"מספר בלי פרטים על המכשיר שמדד אותו הוא חצי מידע. כשזוג אחר מקבל תוצאה שונה, השאלה הראשונה היא אם מדדו באותו כלי. הפרטים האלה לא מתקנים את המדידה, אבל הם מאפשרים להבין אותה."},
+ q34:{topic:"מדידת ייחוס", type:"single",
+  ctx:function(){return "דמיינו שזוג אחר עמד לידכם, באותו מקום ובאותו רגע, ומדד בטלפון אחר. שני הטלפונים הציגו מספרים שונים.";},
+  q:"מה אפשר לומר על שתי המדידות?",
+  opts:["לפחות אחת מהן אינה מדויקת, ורק השוואה למדידת ייחוס אמינה תגלה מי קרובה יותר","הטלפון החדש יותר הוא זה שמדד נכון","הממוצע של שני המספרים הוא הערך האמיתי","שתיהן מדויקות, כי כל טלפון מודד בדרך שלו"],
+  exp:"שני מספרים שונים לאותו דבר אינם יכולים להיות נכונים יחד. אבל מהם לבדם אי אפשר לדעת מי טועה: אולי אחד, אולי שניהם. צריך מדידה שלישית שסומכים עליה, כמו ספירה זהירה ביד או מכשיר שנבדק, ומולה משווים."},
+ q35:{topic:"נתונים גולמיים", type:"single",
+  ctx:function(){return "הדף שמר כל מדידה שהקלדתם, אחת אחת. הוא יכול היה לשמור רק את הממוצעים ולחסוך מקום.";},
+  q:"למה שומרים כל מדידה, ולא רק את הממוצעים?",
+  opts:["כי מהמדידות אפשר לחשב מחדש כל ממוצע ולאתר טעות, ומממוצע אי אפשר לחזור אל המדידות","כי ממוצע של שלוש מדידות אינו נחשב נתון","כי כך הטבלה ארוכה יותר ונראית רצינית יותר","כי בלי כל המדידות אי אפשר לשרטט גרף"],
+  exp:"המדידות עצמן הן הנתונים הגולמיים, והממוצע הוא רק סיכום שלהן. אם מתגלה מדידה שהופרעה, אפשר לחשב ממוצע חדש בלעדיה. מי ששמר רק את הממוצע כבר לא יכול לדעת מה הסתתר בתוכו."},
+ q36:{topic:"מספר על המסך", type:"tf", ans:false,
+  ctx:function(){return "אפליקציות מדידה מציגות מספרים חדים וברורים, לפעמים עם ספרות אחרי הנקודה. זה נראה משכנע מאוד.";},
+  q:"נכון או לא נכון: מספר שמופיע על מסך הטלפון הוא תמיד מדידה מדויקת.",
+  exp:"המסך מציג מה שהחיישן והאפליקציה חישבו, וזה לא בהכרח מה שקרה באמת. חיישן יכול לפספס, ואפליקציה יכולה לעגל או להעריך. מספר חד על המסך מעיד על התצוגה, לא על איכות המדידה."}
+};
+var QORDER = ["q27","q30","q31","q32","q33","q34","q35","q36"];
+var STATIONS = ["מתכוננים","הרצת ניסיון","אוספים נתונים","הנתונים שלנו","מסכמים"];
+
+/* ---------- state ---------- */
+var KEY = "u5-field-v1", S, mem = null;
+function fresh(){return {step:-1,n1:"",n2:"",exp:"",who:0,model:"",app:"",places:[],guess:"",pilot:false,proto:{},d:[],notes:"",concl:"",ans:{},ord:{}};}
+function save(){mem = JSON.stringify(S); try{localStorage.setItem(KEY,mem);}catch(e){}}
+function load(){S = fresh(); try{var d = JSON.parse(localStorage.getItem(KEY)||"null"); if(d&&typeof d.step==="number")S = Object.assign(S,d);}catch(e){}}
+var app = document.getElementById("app");
+function $(s){return app.querySelector(s);} function $$(s){return Array.prototype.slice.call(app.querySelectorAll(s));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function E(){return EXPS[S.exp];}
+function conds(){return S.exp==="steps"?E().conds:S.places;}
+function val(v,k){return typeof v==="function"?v(E(),k||S.exp):v;}
+function names(){return S.n2?S.n1+" ו"+S.n2:S.n1;}
+
+function flow(){
+  var f=["exp","roles"]; if(S.exp&&S.exp!=="steps")f.push("places");
+  return f.concat(["guess","pilot","q27","proto","collect","notes","data","q30","q31","q32","q33","q34","q35","q36","concl","summary"]);
+}
+function stationOf(id){
+  if(["exp","roles","places","guess"].indexOf(id)>=0)return 0;
+  if(["pilot","q27","proto"].indexOf(id)>=0)return 1;
+  if(["collect","notes"].indexOf(id)>=0)return 2;
+  if(id==="concl"||id==="summary")return 4;
+  return 3;
+}
+function initData(){S.d=conds().map(function(){var r=[];for(var i=0;i<REPS;i++)r.push({v:"",b:"",a:"",x:false});return r;});}
+function num(x){return x!==""&&x!=null&&isFinite(Number(x));}
+function cellVal(c){if(S.exp==="steps"){return num(c.b)&&num(c.a)&&Number(c.a)>=Number(c.b)?Number(c.a)-Number(c.b):null;}return num(c.v)&&Number(c.v)>=0?Number(c.v):null;}
+function avg(ci){var v=S.d[ci].map(cellVal).filter(function(x){return x!==null;});if(!v.length)return null;return Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10;}
+function dataDone(){return S.d.length&&S.d.every(function(r){return r.every(function(c){return cellVal(c)!==null;});});}
+
+/* ---------- frame ---------- */
+var curOK = function(){return true;};
+function refresh(){var n=$("#next");if(n)n.disabled=!curOK();}
+function frame(id,body,nextLabel){
+  var f=flow(),i=f.indexOf(id),st=stationOf(id);
+  app.innerHTML='<section class="screen"><div class="top"'+(id==="summary"?" hidden":"")+'><div class="row"><span class="stn">תחנה '+(st+1)+" מתוך "+STATIONS.length+" · "+STATIONS[st]+'</span><span class="cnt">'+esc(S.exp?E().name:"")+'</span></div>'+
+    '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(100*i/(f.length-1))+'"><i id="barfill"></i></div></div>'+
+    '<div class="card'+(id==="summary"?" sum":"")+'" id="card">'+body+'<div class="nav">'+(id==="summary"?"":'<button class="btn primary" id="next">'+(nextLabel||"הבאה")+'</button>')+(i>0&&id!=="summary"?'<button class="btn text" id="back">חזרה</button>':"")+'</div></div></section>';
+  requestAnimationFrame(function(){var b=$("#barfill");if(b)b.style.transform="scaleX("+(i/(f.length-1))+")";});
+  var n=$("#next");if(n)n.addEventListener("click",function(){if(!curOK())return;stopMeter();S.step=i+1;save();render();window.scrollTo(0,0);});
+  var bk=$("#back");if(bk)bk.addEventListener("click",function(){stopMeter();S.step=i-1;save();render();window.scrollTo(0,0);});
+}
+function segHTML(name,options,sel,dis){return '<span class="seg">'+options.map(function(o,k){return '<label><input type="radio" name="'+name+'" value="'+k+'"'+(sel===k?" checked":"")+(dis?" disabled":"")+'>'+esc(o)+'</label>';}).join("")+'</span>';}
+
+/* ---------- screens ---------- */
+function cover(){
+  app.innerHTML='<section class="screen"><div class="card cover">'+
+    '<div class="kicker">מבוא למדעים · יחידה 5 · ביצוע ניסוי ואיסוף נתונים</div><h1>יוצאים למדוד</h1>'+
+    '<p class="lede">עד היום קיבלתם ניסויים מוכנים על הדף. היום הטלפון שלכם הוא מכשיר המדידה, ואתם אלה שאוספים את הנתונים. עובדים בזוגות: בוחרים ניסוי, יוצאים למדוד, וחוזרים עם טבלה משלכם.</p>'+
+    '<div class="two"><label class="f">השם שלי<input type="text" id="n1" autocomplete="off" value="'+esc(S.n1)+'"></label>'+
+    '<label class="f">בן או בת הזוג<input type="text" id="n2" autocomplete="off" value="'+esc(S.n2)+'"></label></div>'+
+    '<p class="small muted">עובדים לבד? השאירו את השדה השני ריק.</p>'+
+    '<div class="nav"><button class="btn primary" id="start" disabled>התחל</button><span class="credit">רוני רובן · '+BUILD_DATE+' · תשפ"ז</span></div></div></section>';
+  var n1=$("#n1"),st=$("#start"),up=function(){st.disabled=n1.value.trim().length<2;};
+  n1.addEventListener("input",up);up();
+  st.addEventListener("click",function(){S.n1=n1.value.trim();S.n2=$("#n2").value.trim();S.step=0;save();render();window.scrollTo(0,0);});
+}
+
+function scrExp(){
+  frame("exp",'<div class="kicker">בוחרים ניסוי</div><p class="prompt">שלושה ניסויים מחכים לכם. על איזה מהם תצאו?</p><p class="how">בחרו ניסוי אחד. אחרי שמתחילים למדוד כבר לא מחליפים.</p>'+
+    '<div class="pick">'+Object.keys(EXPS).map(function(k){var e=EXPS[k];return '<button class="pcard'+(S.exp===k?" sel":"")+'" data-k="'+k+'" aria-pressed="'+(S.exp===k)+'">'+IC[k]+'<span><b>'+e.name+'</b><span>'+e.blurb+'</span><span><b style="font-family:inherit;font-size:.9rem;display:inline">שימו לב:</b> '+e.needs+'</span></span></button>';}).join("")+'</div>');
+  var locked=S.d.length>0;
+  $$(".pcard").forEach(function(b){if(locked&&b.dataset.k!==S.exp)b.disabled=true;b.addEventListener("click",function(){if(locked)return;S.exp=b.dataset.k;S.places=[];S.guess="";S.proto={};S.app=E().appDefault||"";save();$$(".pcard").forEach(function(x){x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",x===b);});refresh();});});
+  curOK=function(){return !!S.exp;};refresh();
+}
+
+function scrRoles(){
+  var e=E(),pair=!!S.n2;
+  frame("roles",'<div class="kicker">תפקידים וציוד</div><p class="prompt">'+esc(e.ask)+'</p>'+
+    '<div class="ctx">זו שאלת החקר שלכם. כדי לענות עליה צריך שני תפקידים: מי שמודד בטלפון, ומי שרושם בדף הזה. '+(S.exp==="steps"?"הטלפון שסופר את הצעדים נשאר אותו טלפון לאורך כל הניסוי.":"באמצע הדרך תתחלפו, אבל הטלפון שמודד נשאר אותו טלפון.")+'</div>'+
+    (pair?'<div class="grp"><b>מי מודד ראשון?</b>'+segHTML("who",[S.n1,S.n2],S.who)+'</div>':"")+
+    '<p class="how">כתבו את פרטי הטלפון שמודד. נחזור אליהם בהמשך.</p>'+
+    '<div class="two"><label class="f">דגם הטלפון שמודד<input type="text" id="model" value="'+esc(S.model)+'" placeholder="למשל: גלקסי A54"></label>'+
+    '<label class="f">באיזו אפליקציה או אתר מודדים<input type="text" id="appn" value="'+esc(S.app)+'" placeholder="'+esc(e.appHint)+'"></label></div>');
+  $$('input[name="who"]').forEach(function(r){r.addEventListener("change",function(){S.who=Number(r.value);save();});});
+  $("#model").addEventListener("input",function(ev){S.model=ev.target.value.trim();save();refresh();});
+  $("#appn").addEventListener("input",function(ev){S.app=ev.target.value.trim();save();refresh();});
+  curOK=function(){return S.model.length>=2&&S.app.length>=2;};refresh();
+}
+
+function scrPlaces(){
+  var locked=S.d.length>0;
+  frame("places",'<div class="kicker">איפה מודדים</div><p class="prompt">בחרו שלושה מקומות שבהם תמדדו.</p>'+
+    '<div class="ctx">כדאי לבחור מקומות שונים זה מזה, כדי שיהיה מה להשוות. '+(S.exp==="noise"?"שיעורים מתקיימים עכשיו, אז נכנסים ויוצאים בשקט ולא מפריעים.":"בחרו גם נקודה שנראה לכם שהרשת חלשה בה.")+'</div>'+
+    '<p class="how">סמנו בדיוק שלושה.</p><div class="seg" id="pl">'+PLACES.map(function(p,k){return '<label><input type="checkbox" value="'+k+'"'+(S.places.indexOf(p)>=0?" checked":"")+(locked?" disabled":"")+'>'+p+'</label>';}).join("")+'</div>');
+  $$("#pl input").forEach(function(c){c.addEventListener("change",function(){
+    var sel=$$("#pl input:checked");if(sel.length>3){c.checked=false;return;}
+    S.places=sel.map(function(x){return PLACES[Number(x.value)];});S.guess="";save();refresh();});});
+  curOK=function(){return S.places.length===3;};refresh();
+}
+
+function scrGuess(){
+  var e=E(),body='<div class="kicker">ניחוש לפני שמודדים</div><div class="ctx">לפני שנוגעים במכשיר, כותבים מה מצפים לראות. בסוף נשים את הניחוש מול הנתונים שלכם. אין כאן תשובה נכונה, ואין על זה ציון.</div><p class="prompt">'+esc(e.guessQ)+'</p>';
+  if(S.exp==="steps")body+='<p class="how">כתבו מספר.</p><input type="number" id="g" inputmode="numeric" min="0" max="300" value="'+esc(S.guess)+'">';
+  else body+='<p class="how">בחרו מקום אחד.</p>'+segHTML("g",S.places,S.places.indexOf(S.guess));
+  frame("guess",body);
+  if(S.exp==="steps")$("#g").addEventListener("input",function(ev){S.guess=ev.target.value;save();refresh();});
+  else $$('input[name="g"]').forEach(function(r){r.addEventListener("change",function(){S.guess=S.places[Number(r.value)];save();refresh();});});
+  curOK=function(){return S.exp==="steps"?num(S.guess):!!S.guess;};refresh();
+}
+
+/* instrument panel: tap counter, noise meter, or link to the speed test */
+var meter={stream:null,ctx:null,raf:0};
+function stopMeter(){if(meter.raf)cancelAnimationFrame(meter.raf);meter.raf=0;if(meter.stream)meter.stream.getTracks().forEach(function(t){t.stop();});if(meter.ctx&&meter.ctx.close)meter.ctx.close();meter.stream=null;meter.ctx=null;}
+function instHTML(){
+  if(S.exp==="steps")return '<div class="inst"><span class="lab">מונה צעדים שקט</span><span class="read" id="tapn">0</span><button class="tap" id="tap" type="button">הקשה בכל צעד</button><span class="sub" id="taps">המונה עוצר ב־'+TARGET+'.</span><button class="btn sm" id="tapr" type="button">איפוס המונה</button></div>';
+  if(S.exp==="noise")return '<div class="inst"><span class="lab">מד רעש</span><span class="read" id="mread">–</span><div class="meter"><i id="mbar"></i></div><span class="sub" id="msub">המד מקשיב '+METER_SECONDS+' שניות ומציג עוצמה יחסית, מ־0 עד 100. זה לא דציבלים מכוילים.</span><button class="btn sm" id="mgo" type="button">מדידה</button></div>';
+  return '<div class="inst"><span class="lab">בדיקת מהירות</span><span class="sub">פותחים בטלפון שמודד את אתר הבדיקה. הוא מציג מספר אחד גדול: מהירות הגלישה.</span><a href="https://fast.com" target="_blank" rel="noopener"><bdi class="nowrap">fast.com</bdi> ↗</a><span class="sub">כותבים בטבלה את המספר, בלי היחידות.</span></div>';
+}
+function instBind(){
+  if(S.exp==="steps"){
+    var n=0,rd=$("#tapn"),tp=$("#tap"),sb=$("#taps");
+    var show=function(){rd.textContent=n;tp.classList.toggle("done",n>=TARGET);tp.textContent=n>=TARGET?"עוצרים!":"הקשה בכל צעד";sb.textContent=n>=TARGET?"הגעתם ל־"+TARGET+" צעדים. עכשיו בודקים מה ספר הטלפון.":"המונה עוצר ב־"+TARGET+".";};
+    tp.addEventListener("click",function(){if(n>=TARGET)return;n++;if(n===TARGET&&navigator.vibrate)navigator.vibrate(400);show();});
+    $("#tapr").addEventListener("click",function(){n=0;show();});
+  }else if(S.exp==="noise"){
+    var go=$("#mgo"),read=$("#mread"),bar=$("#mbar"),sub=$("#msub");
+    go.addEventListener("click",function(){
+      if(meter.stream)return;
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){sub.textContent="הדפדפן הזה לא מאפשר גישה למיקרופון. אפשר למדוד באפליקציית מד רעש ולהקליד את המספר.";return;}
+      go.disabled=true;sub.textContent="מבקש רשות למיקרופון…";
+      navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(stream){
+        var AC=window.AudioContext||window.webkitAudioContext,ctx=new AC(),an=ctx.createAnalyser();an.fftSize=2048;
+        ctx.createMediaStreamSource(stream).connect(an);meter.stream=stream;meter.ctx=ctx;
+        var buf=new Float32Array(an.fftSize),sum=0,cnt=0,t0=performance.now();
+        var lvl=function(ms){return Math.max(0,Math.min(100,Math.round(10*Math.log10(ms||1e-12)+100)));};
+        (function tick(){
+          if(an.getFloatTimeDomainData)an.getFloatTimeDomainData(buf);else{var b8=new Uint8Array(an.fftSize);an.getByteTimeDomainData(b8);for(var q=0;q<b8.length;q++)buf[q]=(b8[q]-128)/128;}
+          var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];s/=buf.length;sum+=s;cnt++;
+          var left=METER_SECONDS-(performance.now()-t0)/1000;
+          bar.style.transform="scaleX("+lvl(s)/100+")";sub.textContent="מקשיב… עוד "+Math.max(0,Math.ceil(left))+" שניות. לא מדברים.";
+          if(left>0){meter.raf=requestAnimationFrame(tick);}
+          else{stopMeter();read.textContent=lvl(sum/cnt);bar.style.transform="scaleX("+lvl(sum/cnt)/100+")";sub.textContent="זו התוצאה. כתבו אותה בשורה המתאימה, ואז אפשר למדוד שוב.";go.disabled=false;go.textContent="מדידה נוספת";}
+        })();
+      }).catch(function(){go.disabled=false;sub.textContent="אין גישה למיקרופון. אפשרו אותה בהגדרות הדפדפן, או מדדו באפליקציית מד רעש והקלידו את המספר.";});
+    });
+  }
+}
+
+function scrPilot(){
+  var e=E();
+  frame("pilot",'<div class="kicker">הרצת ניסיון</div><p class="prompt">לפני שמודדים באמת, מנסים פעם אחת.</p>'+
+    '<div class="ctx">מדידת הניסיון לא נרשמת בשום מקום. המטרה שלה היא לגלות מה לא ברור, מה לא נוח ומה משתבש, כל עוד אפשר לתקן.</div>'+
+    '<ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol>'+instHTML()+
+    '<label class="chk" style="white-space:normal;font-size:1rem"><input type="checkbox" id="pd"'+(S.pilot?" checked":"")+'>עשינו מדידת ניסיון אחת, מהתחלה ועד הסוף</label>');
+  instBind();
+  $("#pd").addEventListener("change",function(ev){S.pilot=ev.target.checked;save();refresh();});
+  curOK=function(){return S.pilot;};refresh();
+}
+
+function scrProto(){
+  var e=E(),locked=S.d.length>0&&S.d.some(function(r){return r.some(function(c){return cellVal(c)!==null;});});
+  frame("proto",'<div class="kicker">קובעים נוהל</div><p class="prompt">מה נשאר זהה בכל המדידות שלכם?</p>'+
+    '<div class="ctx">בהרצת הניסיון בטח שמתם לב שאפשר לעשות כל מדידה קצת אחרת. עכשיו מחליטים פעם אחת, ונצמדים להחלטה עד הסוף. אין על זה ציון.</div><p class="how">בחרו אפשרות אחת בכל שורה.</p>'+
+    e.proto.map(function(g,gi){return '<div class="grp"><b>'+g[0]+'</b>'+segHTML("p"+gi,g[1],S.proto[gi],locked)+'</div>';}).join(""));
+  e.proto.forEach(function(g,gi){$$('input[name="p'+gi+'"]').forEach(function(r){r.addEventListener("change",function(){S.proto[gi]=Number(r.value);save();refresh();});});});
+  curOK=function(){return e.proto.every(function(g,gi){return typeof S.proto[gi]==="number";});};refresh();
+}
+
+function scrCollect(){
+  var e=E(),cs=conds();if(S.d.length!==cs.length)initData();
+  var st=S.exp==="steps";
+  var body='<div class="kicker">אוספים נתונים</div><p class="prompt">'+(st?"שלוש הליכות בכל מצב.":"שלוש מדידות בכל מקום.")+'</p>'+
+    '<div class="ctx">עכשיו זה אמיתי: כל מספר שתכתבו כאן נכנס לנתונים שלכם. עובדים לפי הנוהל שקבעתם, ובודקים כל שורה מיד אחרי שמקלידים אותה.</div>'+
+    '<details><summary class="how" style="cursor:pointer">איך מודדים? תזכורת</summary><ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol></details>'+instHTML();
+  cs.forEach(function(cn,ci){
+    if(ci===1&&S.n2&&!st)body+='<p class="swap">מתחלפים בתפקידים: מי שמדד עכשיו רושם.</p>';
+    body+='<div class="cond"><h3>'+esc(cn)+'</h3>';
+    for(var r=0;r<REPS;r++){var c=S.d[ci][r],id=ci+"_"+r;
+      body+=st?'<div class="mrow st"><span class="n">'+(r+1)+'</span><input type="number" inputmode="numeric" min="0" placeholder="לפני" aria-label="'+esc(cn)+', הליכה '+(r+1)+', לפני" data-f="b" data-id="'+id+'" value="'+esc(c.b)+'"><input type="number" inputmode="numeric" min="0" placeholder="אחרי" aria-label="'+esc(cn)+', הליכה '+(r+1)+', אחרי" data-f="a" data-id="'+id+'" value="'+esc(c.a)+'"><span class="res"><span id="res'+id+'"></span><label class="chk"><input type="checkbox" data-f="x" data-id="'+id+'"'+(c.x?" checked":"")+'>משהו הפריע</label></span></div>'
+       :'<div class="mrow"><span class="n">'+(r+1)+'</span><input type="number" inputmode="decimal" step="any" min="0" placeholder="'+esc(e.short)+'" aria-label="'+esc(cn)+', מדידה '+(r+1)+'" data-f="v" data-id="'+id+'" value="'+esc(c.v)+'"><label class="chk"><input type="checkbox" data-f="x" data-id="'+id+'"'+(c.x?" checked":"")+'>משהו הפריע</label></div>';}
+    body+='</div>';});
+  body+='<p class="need" id="need" hidden></p>';
+  frame("collect",body);instBind();
+  var paint=function(){if(!st)return;S.d.forEach(function(row,ci){row.forEach(function(c,r){var el=$("#res"+ci+"_"+r),v=cellVal(c);if(el)el.textContent=v!==null?"הטלפון ספר "+v+" צעדים":(num(c.a)&&num(c.b)?"המספר שאחרי קטן מהמספר שלפני. בדקו שוב.":"");});});};
+  $$("[data-id]").forEach(function(inp){inp.addEventListener(inp.type==="checkbox"?"change":"input",function(){var p=inp.dataset.id.split("_"),c=S.d[Number(p[0])][Number(p[1])];c[inp.dataset.f]=inp.type==="checkbox"?inp.checked:inp.value;save();paint();refresh();});});
+  paint();curOK=dataDone;refresh();
+}
+
+function scrOpen(id,kicker,ctx,prompt,how,field,nextLabel){
+  frame(id,'<div class="kicker">'+kicker+'</div><div class="ctx">'+ctx+'</div><p class="prompt">'+prompt+'</p><p class="how">'+how+'</p><textarea id="ta" maxlength="220">'+esc(S[field])+'</textarea>',nextLabel);
+  $("#ta").addEventListener("input",function(ev){S[field]=ev.target.value;save();refresh();});
+  curOK=function(){return S[field].trim().length>=8;};refresh();
+}
+
+function barsHTML(){
+  var cs=conds(),av=cs.map(function(c,i){return avg(i);}),mx=Math.max.apply(null,av.concat(S.exp==="steps"?[TARGET]:[1]));
+  return '<div class="bars">'+cs.map(function(c,i){return '<div class="brow"><span class="bl">'+esc(c)+'</span><span class="bt"><i style="width:'+Math.max(2,100*av[i]/mx)+'%;animation-delay:'+(i*120)+'ms"></i></span><span class="bv">'+av[i]+'</span></div>';}).join("")+
+    (S.exp==="steps"?'<div class="brow"><span class="bl">ספירה ביד</span><span class="bt"><i style="width:'+(100*TARGET/mx)+'%;background:var(--lime)"></i></span><span class="bv">'+TARGET+'</span></div>':"")+'</div>';
+}
+function tableHTML(){
+  var cs=conds(),h="<table><thead><tr><th></th>";for(var r=0;r<REPS;r++)h+="<th>"+(r+1)+"</th>";h+="<th>ממוצע</th></tr></thead><tbody>";
+  cs.forEach(function(c,i){h+="<tr><th>"+esc(c)+"</th>"+S.d[i].map(function(x){return '<td'+(x.x?' class="flag"':"")+'>'+cellVal(x)+(x.x?"*":"")+"</td>";}).join("")+"<td><b>"+avg(i)+"</b></td></tr>";});
+  return h+"</tbody></table>"+(S.d.some(function(r){return r.some(function(x){return x.x;});})?'<p class="small muted">* מדידה שסימנתם שמשהו הפריע בה.</p>':"");
+}
+function topCond(){var cs=conds(),b=0;cs.forEach(function(c,i){if(avg(i)>avg(b))b=i;});return cs[b];}
+function guessLine(){
+  if(S.exp==="steps")return "ניחשתם שהטלפון יספור "+esc(S.guess)+" צעדים מתוך 100 כשהוא בכיס. בפועל הוא ספר בממוצע "+avg(0)+".";
+  var w=S.exp==="noise"?"הכי רועש":"הכי מהיר";
+  return "ניחשתם ש"+w+" יהיה: "+esc(S.guess)+". לפי המדידות שלכם: "+esc(topCond())+".";
+}
+function scrData(){
+  frame("data",'<div class="kicker">הנתונים שלנו</div><p class="prompt">זה מה שאספתם.</p><p class="how">'+esc(E().unit)+'. הפס מראה את הממוצע של שלוש המדידות.</p>'+barsHTML()+tableHTML()+
+    '<div class="ctx">'+guessLine()+'</div><p>עכשיו כמה שאלות על הדרך שבה הנתונים האלה נאספו.</p>');
+  curOK=function(){return true;};refresh();
+}
+
+function scrQ(id){
+  var q=QS[id],a=S.ans[id],body='<div class="kicker">'+q.topic+'</div><div class="ctx">'+val(q.ctx)+'</div><p class="prompt">'+val(q.q)+'</p>';
+  if(q.type==="single"){
+    var o=val(q.opts);if(!S.ord[id]){S.ord[id]=shuffle(o.map(function(_,k){return k;}));save();}
+    body+='<p class="how">בחרו תשובה אחת. אי אפשר לשנות אחרי הבחירה.</p><div class="opts">'+S.ord[id].map(function(k){return '<button class="opt" data-k="'+k+'" type="button">'+esc(o[k])+'</button>';}).join("")+'</div>';
+  }else if(q.type==="tf"){
+    body+='<p class="how">בחרו תשובה אחת. אי אפשר לשנות אחרי הבחירה.</p><div class="opts"><button class="opt" data-k="1" type="button">נכון</button><button class="opt" data-k="0" type="button">לא נכון</button></div>';
+  }else{
+    body+='<p class="how">בחרו סוג לכל שורה, ואז לחצו על "בדיקה".</p><div class="opts">'+val(q.rows).map(function(r,j){return '<div class="srow" data-j="'+j+'"><span>'+esc(r[0])+'</span>'+segHTML("s"+j,q.cats,a?a.v[j]:-1,!!a)+'</div>';}).join("")+'</div><p class="need" id="need" hidden></p><div><button class="btn sm" id="chk" type="button">בדיקה</button></div>';
+  }
+  body+='<div id="fb"></div>';
+  frame(id,body);
+  var lock=function(isNew){
+    var a=S.ans[id];
+    if(q.type==="classify"){var rows=val(q.rows);$$(".srow").forEach(function(row){var j=Number(row.dataset.j),good=a.v[j]===rows[j][1];row.classList.add(good?"ok":"bad");row.querySelectorAll("input").forEach(function(x){x.disabled=true;});var w=document.createElement("span");w.className="why";w.textContent=(good?"":"זה "+q.cats[rows[j][1]]+". ")+rows[j][2];row.appendChild(w);});var c=$("#chk");if(c)c.hidden=true;}
+    else{var right=q.type==="tf"?(q.ans?1:0):0;$$(".opt").forEach(function(b){var k=Number(b.dataset.k);b.disabled=true;if(k===right)b.classList.add(a.v===k?"ok":"missed");else if(k===a.v)b.classList.add("bad");});}
+    $("#fb").innerHTML='<div class="fb '+(a.ok?"good":"warn")+'"><b>'+(a.ok?"נכון":"לא נכון")+'</b><span>'+esc(val(q.exp))+'</span></div>';
+    if(isNew){var f=$("#fb");if(f.scrollIntoView)f.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    refresh();
+  };
+  if(q.type==="classify"){
+    $("#chk").addEventListener("click",function(){var rows=val(q.rows),v=rows.map(function(r,j){var x=$('input[name="s'+j+'"]:checked');return x?Number(x.value):null;});
+      if(v.indexOf(null)>=0){var n=$("#need");n.hidden=false;n.textContent="בחרו סוג לכל שורה.";return;}
+      S.ans[id]={v:v,ok:v.every(function(x,j){return x===rows[j][1];})};save();lock(true);});
+  }else $$(".opt").forEach(function(b){b.addEventListener("click",function(){if(S.ans[id])return;var k=Number(b.dataset.k),right=q.type==="tf"?(q.ans?1:0):0;S.ans[id]={v:k,ok:k===right};save();lock(true);});});
+  curOK=function(){return !!S.ans[id];};
+  if(a)lock(false);else refresh();
+}
+
+function scrSummary(){
+  var e=E(),right=QORDER.filter(function(k){return S.ans[k]&&S.ans[k].ok;}).length,total=QORDER.length,pass=100*right/total>=PASS;
+  var wrong=QORDER.filter(function(k){return !(S.ans[k]&&S.ans[k].ok);}).map(function(k){return QS[k].topic;});
+  var d=new Date(),date=d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear();
+  frame("summary",'<div class="kicker">דף מסכם · יחידה 5 · '+e.name+' · '+date+'</div><h2>'+esc(names())+'</h2>'+
+    '<p class="meta">נמדד ב: '+esc(S.model)+' · '+esc(S.app)+'<br>נוהל: '+e.proto.map(function(g,gi){return esc(g[1][S.proto[gi]]);}).join(" · ")+'</p>'+
+    tableHTML()+'<p class="meta">'+guessLine()+'</p>'+
+    '<div class="score"><div class="ring'+(pass?"":" low")+'">'+right+'</div><div><b>'+right+" מתוך "+total+'</b> בשאלות הסגורות'+(wrong.length?'<div class="tags">'+wrong.map(function(t){return "<span>"+t+"</span>";}).join("")+'</div>':"")+'</div></div>'+
+    '<p class="ans"><b>מה השתבש באיסוף</b>'+esc(S.notes)+'</p><p class="ans"><b>מה מצאנו ומה נשנה</b>'+esc(S.concl)+'</p>'+
+    '<p class="submit">כל אחד ואחת מכם מצלמים את המסך הזה ומגישים אותו במטלה האישית שבקורס ב־<bdi class="nowrap">Google Classroom</bdi>.</p>'+
+    '<div class="nav" style="justify-content:flex-end"><button class="btn sm" id="again" type="button">התחל מחדש</button></div>');
+  var armed=false;
+  $("#again").addEventListener("click",function(ev){if(!armed){armed=true;ev.target.textContent="לחצו שוב כדי למחוק את כל הנתונים";return;}S=fresh();save();render();window.scrollTo(0,0);});
+  if(pass)confetti();
+}
+
+function confetti(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var c=document.getElementById("confetti"),x=c.getContext("2d");c.hidden=false;
+  var W=c.width=window.innerWidth,H=c.height=window.innerHeight,cols=["#5B3DF5","#C6F432","#FFC83D","#1E1A2B"],ps=[];
+  for(var i=0;i<130;i++)ps.push({x:Math.random()*W,y:-20-Math.random()*H*0.5,vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-0.5)*0.3,c:cols[i%cols.length]});
+  var t0=performance.now();
+  (function tick(t){x.clearRect(0,0,W,H);var k=(t-t0)/3000;
+    ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-k);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.66);x.restore();});
+    if(k<1)requestAnimationFrame(tick);else{x.clearRect(0,0,W,H);c.hidden=true;}})(t0);
+}
+
+function render(){
+  if(S.step<0)return cover();
+  var f=flow();if(S.step>=f.length)S.step=f.length-1;
+  var id=f[S.step];
+  if(id==="exp")scrExp();
+  else if(id==="roles")scrRoles();
+  else if(id==="places")scrPlaces();
+  else if(id==="guess")scrGuess();
+  else if(id==="pilot")scrPilot();
+  else if(id==="proto")scrProto();
+  else if(id==="collect")scrCollect();
+  else if(id==="notes")scrOpen("notes","יומן תקלות","בכל איסוף נתונים משהו משתבש: הודעה שקפצה, מישהו שדיבר לידכם, אפליקציה שלא התעדכנה, מדידה שנאלצתם לחזור עליה. מי שרושם את זה עושה עבודה טובה, לא גרועה.","מה השתבש או הפריע לכם בזמן האיסוף?","כתבו משפט או שניים. אם באמת שום דבר לא הפריע, כתבו מה הכי הפתיע אתכם. אין על זה ציון.","notes");
+  else if(id==="data")scrData();
+  else if(id==="concl")scrOpen("concl","מסקנה","חזרתם עם טבלה משלכם. "+guessLine(),"מה מצאתם, ומה הייתם משנים בנוהל בפעם הבאה?","כתבו משפט אחד עם מספר מהטבלה שלכם, ועוד משפט על שינוי אחד בנוהל. אין על זה ציון.","concl","לדף המסכם");
+  else if(id==="summary")scrSummary();
+  else scrQ(id);
+}
+load();render();
+})();
+</script>
+</body>
+</html>
