@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--sand);min-height:100vh;
-  background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:22px 22px;animation:gridmove 60s linear infinite;-webkit-font-smoothing:antialiased}
 .wrap{max-width:680px;margin:0 auto;padding:16px 14px 60px;display:grid;gap:14px}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}
@@ -136,6 +136,36 @@ a.tool:active{transform:translate(2px,2px)}
 .tool .tb{display:grid;line-height:1.35;min-width:0}
 .tool .tb span{font-size:.88rem;color:var(--muted)}
 .tool .tg{font-weight:700;color:var(--violet);font-size:.9rem;white-space:nowrap}
+/* live art */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;display:block;opacity:.5;animation:drift var(--t) ease-in-out infinite alternate}
+.bg .ring{border:4px solid var(--violet);border-radius:50%}
+.bg .dot{background:var(--lime);border-radius:50%;border:2px solid var(--ink)}
+.bg .sq{background:var(--sun);border-radius:6px;border:2px solid var(--ink)}
+.bg .arc{border:4px solid var(--violet);border-color:var(--violet) transparent transparent transparent;border-radius:50%}
+.bg .plus{background:linear-gradient(var(--ink),var(--ink)) center/100% 4px no-repeat,linear-gradient(var(--ink),var(--ink)) center/4px 100% no-repeat;opacity:.3}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--dr))}}
+@keyframes gridmove{to{background-position:220px 220px}}
+.wrap{position:relative;z-index:1}
+.art{display:block;width:100%;max-width:300px;height:auto;justify-self:center;direction:ltr}
+.art.hero{max-width:420px}
+.art text{font-family:var(--display);font-weight:700}
+svg .an{transform-box:fill-box;transform-origin:center}
+svg .bob{animation:bob 3s ease-in-out infinite}
+svg .pu{animation:pulse 1.8s ease-in-out infinite}
+svg .seq{animation:seq 1.8s ease-in-out infinite}
+svg .eq{transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+svg .wob{animation:wob 1.6s ease-in-out infinite}
+svg .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease-in-out infinite}
+svg .spin{animation:spin 8s linear infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes seq{0%,100%{opacity:.15}40%,60%{opacity:1}}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sent{font-size:.8rem;font-weight:700;color:var(--ok)}
 /* bars */
 .bars{display:grid;gap:8px}
 .brow{display:grid;grid-template-columns:minmax(72px,auto) 1fr auto;gap:8px;align-items:center}
@@ -169,10 +199,21 @@ td.flag{color:var(--bad);font-weight:700}
 footer{font-size:.85rem;color:var(--muted);text-align:center}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
-@media print{body{background:#fff}.top,.nav,#confetti{display:none!important}.card{box-shadow:none}}
+@media print{body{background:#fff}.top,.nav,#confetti,.bg{display:none!important}.card{box-shadow:none}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+<i class="ring" style="top:6%;left:8%;width:70px;height:70px;--dx:30px;--dy:50px;--dr:0deg;--t:17s"></i>
+<i class="dot" style="top:18%;left:82%;width:26px;height:26px;--dx:-40px;--dy:60px;--dr:0deg;--t:13s"></i>
+<i class="sq" style="top:38%;left:4%;width:30px;height:30px;--dx:50px;--dy:-30px;--dr:120deg;--t:21s"></i>
+<i class="arc" style="top:52%;left:86%;width:90px;height:90px;--dx:-30px;--dy:-60px;--dr:90deg;--t:19s"></i>
+<i class="plus" style="top:70%;left:12%;width:34px;height:34px;--dx:40px;--dy:40px;--dr:180deg;--t:23s"></i>
+<i class="dot" style="top:84%;left:70%;width:38px;height:38px;--dx:-60px;--dy:-40px;--dr:0deg;--t:15s"></i>
+<i class="ring" style="top:92%;left:30%;width:50px;height:50px;--dx:60px;--dy:-50px;--dr:0deg;--t:25s"></i>
+<i class="plus" style="top:28%;left:55%;width:26px;height:26px;--dx:-50px;--dy:30px;--dr:-180deg;--t:27s"></i>
+<i class="sq" style="top:62%;left:48%;width:20px;height:20px;--dx:30px;--dy:70px;--dr:-140deg;--t:18s"></i>
+</div>
 <div class="wrap"><div id="app"></div><footer>רוני רובן, ויצו נהלל · תשפ"ז<br><button class="btn text" id="reset" type="button" style="font-size:.85rem">התחל מחדש</button></footer></div>
 <canvas id="confetti" hidden></canvas>
 
@@ -180,16 +221,36 @@ footer{font-size:.85rem;color:var(--muted);text-align:center}
 (function(){
 "use strict";
 var PASS = 60;                 // pass threshold, percent of the closed questions; the confetti check reads it too
+var SHEET_URL = "";            // Google Apps Script web app; empty means no collection
 var BUILD_DATE = "דצמבר 2026";
 var REPS = 3, TARGET = 100, METER_SECONDS = 10;
 var PLACES = ["כיתה","מסדרון","חצר","ספרייה","ליד השער","חדר מחשבים"];
 
 /* ---------- illustrations ---------- */
 var IC = {
- steps:'<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="24" y="8" width="28" height="48" rx="6" fill="#fff" stroke="#1E1A2B" stroke-width="3"/><path d="M30 34h4l3-8l4 14l3-6h4" fill="none" stroke="#5B3DF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="66" rx="8" ry="4.5" fill="#5B3DF5"/><ellipse cx="40" cy="70" rx="8" ry="4.5" fill="#C6F432" stroke="#1E1A2B" stroke-width="2"/><ellipse cx="60" cy="64" rx="8" ry="4.5" fill="#5B3DF5"/></svg>',
- noise:'<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="30" y="8" width="16" height="34" rx="8" fill="#5B3DF5" stroke="#1E1A2B" stroke-width="3"/><path d="M22 34a16 16 0 0 0 32 0M38 50v12M28 64h20" fill="none" stroke="#1E1A2B" stroke-width="3" stroke-linecap="round"/><path d="M10 22q-5 10 0 20M66 22q5 10 0 20" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/></svg>',
- net:'<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M10 30a40 40 0 0 1 56 0M20 41a26 26 0 0 1 36 0M30 52a12 12 0 0 1 16 0" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="62" r="5" fill="#C6F432" stroke="#1E1A2B" stroke-width="3"/></svg>'
+ steps:'<svg viewBox="0 0 76 76" aria-hidden="true"><g class="an bob"><rect x="24" y="6" width="28" height="46" rx="6" fill="#fff" stroke="#1E1A2B" stroke-width="3"/><path class="dr" pathLength="1" d="M29 31h5l3-9l4 16l3-7h4" fill="none" stroke="#5B3DF5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse class="an seq" cx="16" cy="66" rx="8" ry="4.5" fill="#5B3DF5"/><ellipse class="an seq" style="animation-delay:.45s" cx="38" cy="70" rx="8" ry="4.5" fill="#C6F432" stroke="#1E1A2B" stroke-width="2"/><ellipse class="an seq" style="animation-delay:.9s" cx="60" cy="64" rx="8" ry="4.5" fill="#5B3DF5"/></svg>',
+ noise:'<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="30" y="8" width="16" height="34" rx="8" fill="#5B3DF5" stroke="#1E1A2B" stroke-width="3"/><path d="M22 34a16 16 0 0 0 32 0M38 50v12M28 64h20" fill="none" stroke="#1E1A2B" stroke-width="3" stroke-linecap="round"/><path class="an pu" d="M12 22q-5 10 0 20M64 22q5 10 0 20" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/><path class="an pu" style="animation-delay:.5s" d="M4 16q-7 16 0 32M72 16q7 16 0 32" fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round"/></svg>',
+ net:'<svg viewBox="0 0 76 76" aria-hidden="true"><path class="an seq" style="animation-delay:.9s" d="M10 30a40 40 0 0 1 56 0" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/><path class="an seq" style="animation-delay:.45s" d="M20 41a26 26 0 0 1 36 0" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/><path class="an seq" d="M30 52a12 12 0 0 1 16 0" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/><circle class="an pu" cx="38" cy="62" r="5" fill="#C6F432" stroke="#1E1A2B" stroke-width="3"/></svg>'
 };
+function chip(x,y,t,d){return '<g class="an bob" style="animation-delay:'+d+'s"><rect x="'+x+'" y="'+y+'" width="46" height="24" rx="12" fill="#fff" stroke="#1E1A2B" stroke-width="2.5"/><text x="'+(x+23)+'" y="'+(y+17)+'" text-anchor="middle" font-size="13" fill="#5B3DF5">'+t+'</text></g>';}
+var ART = {
+ hero:'<svg class="art hero" viewBox="0 0 340 150" aria-hidden="true">'+
+   '<g class="an bob"><rect x="134" y="10" width="72" height="118" rx="12" fill="#1E1A2B"/><rect x="141" y="20" width="58" height="92" rx="6" fill="#FFFDF8"/>'+
+   [0,1,2,3,4].map(function(k){return '<rect class="an eq" style="animation-delay:'+(k*0.15)+'s" x="'+(147+k*10)+'" y="'+(60-[10,24,16,30,12][k])+'" width="7" height="'+(20+[10,24,16,30,12][k])+'" rx="3" fill="'+(k%2?"#C6F432":"#5B3DF5")+'" stroke="#1E1A2B" stroke-width="1.5"/>';}).join("")+
+   '<path class="dr" pathLength="1" d="M146 98h10l4-8l6 14l5-9h22" fill="none" stroke="#D93A40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="170" cy="120" r="3" fill="#FFFDF8"/></g>'+
+   '<g transform="translate(262 62)"><path class="an seq" style="animation-delay:.9s" d="M-36 -8a50 50 0 0 1 72 0" fill="none" stroke="#5B3DF5" stroke-width="6" stroke-linecap="round"/><path class="an seq" style="animation-delay:.45s" d="M-23 8a32 32 0 0 1 46 0" fill="none" stroke="#5B3DF5" stroke-width="6" stroke-linecap="round"/><path class="an seq" d="M-10 23a14 14 0 0 1 20 0" fill="none" stroke="#5B3DF5" stroke-width="6" stroke-linecap="round"/><circle class="an pu" cx="0" cy="38" r="6" fill="#C6F432" stroke="#1E1A2B" stroke-width="3"/></g>'+
+   chip(14,14,"96",0)+chip(70,44,"54",.6)+chip(22,76,"12.5",1.2)+
+   [0,1,2,3,4,5,6].map(function(k){return '<ellipse class="an seq" style="animation-duration:2.8s;animation-delay:'+(k*0.4)+'s" cx="'+(20+k*50)+'" cy="'+(k%2?143:136)+'" rx="9" ry="4.5" fill="'+(k%2?"#5B3DF5":"#1E1A2B")+'"/>';}).join("")+'</svg>',
+ guess:'<svg class="art" viewBox="0 0 240 100" aria-hidden="true"><g class="an bob"><path d="M70 66a24 24 0 0 1 6-46a30 30 0 0 1 56-2a24 24 0 0 1 30 26a20 20 0 0 1-10 22z" fill="#E9E4FF" stroke="#1E1A2B" stroke-width="3" stroke-linejoin="round"/><text class="an wob" x="112" y="56" text-anchor="middle" font-size="34" fill="#5B3DF5">?</text></g><circle class="an pu" cx="174" cy="78" r="7" fill="#C6F432" stroke="#1E1A2B" stroke-width="2.5"/><circle class="an pu" style="animation-delay:.4s" cx="192" cy="90" r="4" fill="#FFC83D" stroke="#1E1A2B" stroke-width="2"/></svg>',
+ collect:'<svg class="art" viewBox="0 0 240 110" aria-hidden="true"><g class="an bob"><rect x="70" y="14" width="100" height="90" rx="10" fill="#fff" stroke="#1E1A2B" stroke-width="3"/><rect x="100" y="6" width="40" height="16" rx="6" fill="#5B3DF5" stroke="#1E1A2B" stroke-width="3"/>'+
+   [0,1,2].map(function(k){var y=42+k*22;return '<path class="dr" pathLength="1" style="animation-delay:'+(k*0.5)+'s" d="M84 '+y+'h44" fill="none" stroke="#1E1A2B" stroke-width="4" stroke-linecap="round"/><g class="an pu" style="animation-delay:'+(k*0.5)+'s"><rect x="138" y="'+(y-9)+'" width="18" height="18" rx="5" fill="#C6F432" stroke="#1E1A2B" stroke-width="2.5"/><path d="M142 '+y+'l4 4l6-8" fill="none" stroke="#1E1A2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>';}).join("")+'</g>'+
+   '<g class="an wob" style="transform-origin:bottom left"><path d="M186 86l22-44l8 4l-22 44l-10 4z" fill="#FFC83D" stroke="#1E1A2B" stroke-width="3" stroke-linejoin="round"/></g></svg>',
+ notes:'<svg class="art" viewBox="0 0 240 100" aria-hidden="true"><g class="an wob"><path d="M120 12l46 78h-92z" fill="#FFC83D" stroke="#1E1A2B" stroke-width="3" stroke-linejoin="round"/><path d="M120 40v26" stroke="#1E1A2B" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="78" r="4" fill="#1E1A2B"/></g><path class="an pu" d="M60 30l-14-8M56 52h-16M180 30l14-8M184 52h16" stroke="#5B3DF5" stroke-width="4" stroke-linecap="round"/></svg>',
+ concl:'<svg class="art" viewBox="0 0 240 110" aria-hidden="true"><g class="an spin" style="transform-origin:120px 46px">'+[0,1,2,3,4,5,6,7].map(function(k){var a=k*Math.PI/4;return '<line x1="'+(120+38*Math.cos(a)).toFixed(1)+'" y1="'+(46+38*Math.sin(a)).toFixed(1)+'" x2="'+(120+50*Math.cos(a)).toFixed(1)+'" y2="'+(46+50*Math.sin(a)).toFixed(1)+'" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/>';}).join("")+'</g><g class="an bob"><path d="M120 18a28 28 0 0 1 16 51v11h-32v-11a28 28 0 0 1 16-51z" fill="#C6F432" stroke="#1E1A2B" stroke-width="3" stroke-linejoin="round"/><path d="M106 88h28M110 97h20" stroke="#1E1A2B" stroke-width="4" stroke-linecap="round"/></g></svg>',
+ quiz:'<svg class="art" style="max-width:150px" viewBox="0 0 160 70" aria-hidden="true">'+[0,1,2,3,4].map(function(k){return '<rect class="an eq" style="animation-delay:'+(k*0.2)+'s;animation-duration:1.8s" x="'+(20+k*18)+'" y="'+(52-[20,34,26,40,30][k])+'" width="12" height="'+[20,34,26,40,30][k]+'" rx="4" fill="#E9E4FF" stroke="#1E1A2B" stroke-width="2.5"/>';}).join("")+'<line x1="14" y1="54" x2="116" y2="54" stroke="#1E1A2B" stroke-width="3" stroke-linecap="round"/><g class="an bob"><circle cx="112" cy="28" r="17" fill="#fff" fill-opacity=".6" stroke="#5B3DF5" stroke-width="5"/><line x1="124" y1="41" x2="142" y2="60" stroke="#5B3DF5" stroke-width="7" stroke-linecap="round"/></g></svg>'
+};
+function bigIcon(){return IC[S.exp].replace('<svg ','<svg class="art" style="max-width:130px" ');}
+
 
 /* ---------- the three experiments ---------- */
 var EXPS = {
@@ -278,10 +339,10 @@ var QS = {
  q33:{topic:"פרטי המדידה", type:"single",
   ctx:function(){return "בתחילת הדרך הדף ביקש מכם לכתוב את דגם הטלפון ובאיזו אפליקציה או אתר מדדתם, אף שזה לא חלק מהתוצאה.";},
   q:"בשביל מה רושמים את דגם הטלפון ואת כלי המדידה?",
-  opts:["כי חיישנים ואפליקציות שונים מודדים אחרת, ומי שמשווה בין זוגות צריך לדעת במה נמדד","כדי שהדף יתקן אוטומטית מדידות שנעשו בטלפונים ישנים","כדי לקבוע לאיזה זוג בכיתה יש את התוצאה הנכונה","כי בלי דגם הטלפון אי אפשר לחשב ממוצע"],
-  exp:"מספר בלי פרטים על המכשיר שמדד אותו הוא חצי מידע. כשזוג אחר מקבל תוצאה שונה, השאלה הראשונה היא אם מדדו באותו כלי. הפרטים האלה לא מתקנים את המדידה, אבל הם מאפשרים להבין אותה."},
+  opts:["כי חיישנים ואפליקציות שונים מודדים אחרת, ומי שמשווה בין צוותים צריך לדעת במה נמדד","כדי שהדף יתקן אוטומטית מדידות שנעשו בטלפונים ישנים","כדי לקבוע לאיזה צוות בכיתה יש את התוצאה הנכונה","כי בלי דגם הטלפון אי אפשר לחשב ממוצע"],
+  exp:"מספר בלי פרטים על המכשיר שמדד אותו הוא חצי מידע. כשצוות אחר מקבל תוצאה שונה, השאלה הראשונה היא אם מדדו באותו כלי. הפרטים האלה לא מתקנים את המדידה, אבל הם מאפשרים להבין אותה."},
  q34:{topic:"מדידת ייחוס", type:"single",
-  ctx:function(){return "דמיינו שזוג אחר עמד לידכם, באותו מקום ובאותו רגע, ומדד בטלפון אחר. שני הטלפונים הציגו מספרים שונים.";},
+  ctx:function(){return "דמיינו שצוות אחר עמד לידכם, באותו מקום ובאותו רגע, ומדד בטלפון אחר. שני הטלפונים הציגו מספרים שונים.";},
   q:"מה אפשר לומר על שתי המדידות?",
   opts:["לפחות אחת מהן אינה מדויקת, ורק השוואה למדידת ייחוס אמינה תגלה מי קרובה יותר","הטלפון החדש יותר הוא זה שמדד נכון","הממוצע של שני המספרים הוא הערך האמיתי","שתיהן מדויקות, כי כל טלפון מודד בדרך שלו"],
   exp:"שני מספרים שונים לאותו דבר אינם יכולים להיות נכונים יחד. אבל מהם לבדם אי אפשר לדעת מי טועה: אולי אחד, אולי שניהם. צריך מדידה שלישית שסומכים עליה, כמו ספירה זהירה ביד או מכשיר שנבדק, ומולה משווים."},
@@ -300,7 +361,7 @@ var STATIONS = ["מתכוננים","הרצת ניסיון","אוספים נתו�
 
 /* ---------- state ---------- */
 var KEY = "u5-field-v1", S, mem = null;
-function fresh(){return {step:-1,n1:"",n2:"",exp:"",who:0,model:"",app:"",places:[],guess:"",pilot:false,proto:{},d:[],notes:"",concl:"",ans:{},ord:{}};}
+function fresh(){return {step:-1,n1:"",n2:"",exp:"",who:0,model:"",app:"",places:[],guess:"",pilot:false,proto:{},d:[],notes:"",concl:"",ans:{},ord:{},t0:0,sent:false};}
 function save(){mem = JSON.stringify(S); try{localStorage.setItem(KEY,mem);}catch(e){}}
 function load(){S = fresh(); try{var d = JSON.parse(localStorage.getItem(KEY)||"null"); if(d&&typeof d.step==="number")S = Object.assign(S,d);}catch(e){}}
 var app = document.getElementById("app");
@@ -346,15 +407,15 @@ function segHTML(name,options,sel,dis){return '<span class="seg">'+options.map(f
 /* ---------- screens ---------- */
 function cover(){
   app.innerHTML='<section class="screen"><div class="card cover">'+
-    '<div class="kicker">מבוא למדעים · יחידה 5 · ביצוע ניסוי ואיסוף נתונים</div><h1>יוצאים למדוד</h1>'+
-    '<p class="lede">עד היום קיבלתם ניסויים מוכנים על הדף. היום הטלפון שלכם הוא מכשיר המדידה, ואתם אלה שאוספים את הנתונים. עובדים בזוגות: בוחרים ניסוי, יוצאים למדוד, וחוזרים עם טבלה משלכם.</p>'+
+    '<div class="kicker">מבוא למדעים · יחידה 5 · ביצוע ניסוי ואיסוף נתונים</div><h1>יוצאים למדוד</h1>'+ART.hero+
+    '<p class="lede">עד היום קיבלתם ניסויים מוכנים על הדף. היום הטלפון שלכם הוא מכשיר המדידה, ואתם אלה שאוספים את הנתונים. עובדים בשניים: בוחרים ניסוי, יוצאים למדוד, וחוזרים עם טבלה משלכם.</p>'+
     '<div class="two"><label class="f">השם שלי<input type="text" id="n1" autocomplete="off" value="'+esc(S.n1)+'"></label>'+
-    '<label class="f">בן או בת הזוג<input type="text" id="n2" autocomplete="off" value="'+esc(S.n2)+'"></label></div>'+
+    '<label class="f">מי עובד איתי<input type="text" id="n2" autocomplete="off" value="'+esc(S.n2)+'"></label></div>'+
     '<p class="small muted">עובדים לבד? השאירו את השדה השני ריק.</p>'+
     '<div class="nav"><button class="btn primary" id="start" disabled>התחל</button><span class="credit">רוני רובן · '+BUILD_DATE+' · תשפ"ז</span></div></div></section>';
   var n1=$("#n1"),st=$("#start"),up=function(){st.disabled=n1.value.trim().length<2;};
   n1.addEventListener("input",up);up();
-  st.addEventListener("click",function(){S.n1=n1.value.trim();S.n2=$("#n2").value.trim();S.step=0;save();render();window.scrollTo(0,0);});
+  st.addEventListener("click",function(){S.n1=n1.value.trim();S.n2=$("#n2").value.trim();S.step=0;S.t0=Date.now();save();render();window.scrollTo(0,0);});
 }
 
 function scrExp(){
@@ -367,7 +428,7 @@ function scrExp(){
 
 function scrRoles(){
   var e=E(),pair=!!S.n2;
-  frame("roles",'<div class="kicker">תפקידים וציוד</div><p class="prompt">'+esc(e.ask)+'</p>'+
+  frame("roles",bigIcon()+'<div class="kicker">תפקידים וציוד</div><p class="prompt">'+esc(e.ask)+'</p>'+
     '<div class="ctx">זו שאלת החקר שלכם. כדי לענות עליה צריך שני תפקידים: מי שמודד בטלפון, ומי שרושם בדף הזה. '+(S.exp==="steps"?"הטלפון שסופר את הצעדים נשאר אותו טלפון לאורך כל הניסוי.":"באמצע הדרך תתחלפו, אבל הטלפון שמודד נשאר אותו טלפון.")+'</div>'+
     (pair?'<div class="grp"><b>מי מודד ראשון?</b>'+segHTML("who",[S.n1,S.n2],S.who)+'</div>':"")+
     '<div class="grp"><b>במה מודדים?</b><span class="small muted">בחרו כלי אחד שמתאים לטלפון שמודד, ופתחו אותו עכשיו כדי לוודא שהוא עובד.</span>'+toolsHTML()+'</div>'+
@@ -392,7 +453,7 @@ function scrPlaces(){
 }
 
 function scrGuess(){
-  var e=E(),body='<div class="kicker">ניחוש לפני שמודדים</div><div class="ctx">לפני שנוגעים במכשיר, כותבים מה מצפים לראות. בסוף נשים את הניחוש מול הנתונים שלכם. אין כאן תשובה נכונה, ואין על זה ציון.</div><p class="prompt">'+esc(e.guessQ)+'</p>';
+  var e=E(),body=ART.guess+'<div class="kicker">ניחוש לפני שמודדים</div><div class="ctx">לפני שנוגעים במכשיר, כותבים מה מצפים לראות. בסוף נשים את הניחוש מול הנתונים שלכם. אין כאן תשובה נכונה, ואין על זה ציון.</div><p class="prompt">'+esc(e.guessQ)+'</p>';
   if(S.exp==="steps")body+='<p class="how">כתבו מספר.</p><input type="number" id="g" inputmode="numeric" min="0" max="300" value="'+esc(S.guess)+'">';
   else body+='<p class="how">בחרו מקום אחד.</p>'+segHTML("g",S.places,S.places.indexOf(S.guess));
   frame("guess",body);
@@ -441,7 +502,7 @@ function instBind(){
 
 function scrPilot(){
   var e=E();
-  frame("pilot",'<div class="kicker">הרצת ניסיון</div><p class="prompt">לפני שמודדים באמת, מנסים פעם אחת.</p>'+
+  frame("pilot",bigIcon()+'<div class="kicker">הרצת ניסיון</div><p class="prompt">לפני שמודדים באמת, מנסים פעם אחת.</p>'+
     '<div class="ctx">מדידת הניסיון לא נרשמת בשום מקום. המטרה שלה היא לגלות מה לא ברור, מה לא נוח ומה משתבש, כל עוד אפשר לתקן.</div>'+
     '<ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol>'+instHTML()+
     '<label class="chk" style="white-space:normal;font-size:1rem"><input type="checkbox" id="pd"'+(S.pilot?" checked":"")+'>עשינו מדידת ניסיון אחת, מהתחלה ועד הסוף</label>');
@@ -462,7 +523,7 @@ function scrProto(){
 function scrCollect(){
   var e=E(),cs=conds();if(S.d.length!==cs.length)initData();
   var st=S.exp==="steps";
-  var body='<div class="kicker">אוספים נתונים</div><p class="prompt">'+(st?"שלוש הליכות בכל מצב.":"שלוש מדידות בכל מקום.")+'</p>'+
+  var body=ART.collect+'<div class="kicker">אוספים נתונים</div><p class="prompt">'+(st?"שלוש הליכות בכל מצב.":"שלוש מדידות בכל מקום.")+'</p>'+
     '<div class="ctx">עכשיו זה אמיתי: כל מספר שתכתבו כאן נכנס לנתונים שלכם. עובדים לפי הנוהל שקבעתם, ובודקים כל שורה מיד אחרי שמקלידים אותה.</div>'+
     '<details><summary class="how" style="cursor:pointer">איך מודדים, ובמה? תזכורת</summary><ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol>'+toolsHTML()+'</details>'+instHTML();
   cs.forEach(function(cn,ci){
@@ -480,7 +541,7 @@ function scrCollect(){
 }
 
 function scrOpen(id,kicker,ctx,prompt,how,field,nextLabel){
-  frame(id,'<div class="kicker">'+kicker+'</div><div class="ctx">'+ctx+'</div><p class="prompt">'+prompt+'</p><p class="how">'+how+'</p><textarea id="ta" maxlength="220">'+esc(S[field])+'</textarea>',nextLabel);
+  frame(id,ART[id]+'<div class="kicker">'+kicker+'</div><div class="ctx">'+ctx+'</div><p class="prompt">'+prompt+'</p><p class="how">'+how+'</p><textarea id="ta" maxlength="220">'+esc(S[field])+'</textarea>',nextLabel);
   $("#ta").addEventListener("input",function(ev){S[field]=ev.target.value;save();refresh();});
   curOK=function(){return S[field].trim().length>=8;};refresh();
 }
@@ -508,7 +569,7 @@ function scrData(){
 }
 
 function scrQ(id){
-  var q=QS[id],a=S.ans[id],body='<div class="kicker">'+q.topic+'</div><div class="ctx">'+val(q.ctx)+'</div><p class="prompt">'+val(q.q)+'</p>';
+  var q=QS[id],a=S.ans[id],body=ART.quiz+'<div class="kicker">'+q.topic+'</div><div class="ctx">'+val(q.ctx)+'</div><p class="prompt">'+val(q.q)+'</p>';
   if(q.type==="single"){
     var o=val(q.opts);if(!S.ord[id]){S.ord[id]=shuffle(o.map(function(_,k){return k;}));save();}
     body+='<p class="how">בחרו תשובה אחת. אי אפשר לשנות אחרי הבחירה.</p><div class="opts">'+S.ord[id].map(function(k){return '<button class="opt" data-k="'+k+'" type="button">'+esc(o[k])+'</button>';}).join("")+'</div>';
@@ -536,6 +597,18 @@ function scrQ(id){
   if(a)lock(false);else refresh();
 }
 
+function sendResults(right,total){
+  if(!SHEET_URL||S.sent)return;
+  var sec=S.t0?Math.round((Date.now()-S.t0)/1000):0,cs=conds();
+  var payload={name:names(),subject:"intro-science",lesson:"experiment-data-collection",experiment:E().name,
+    score:right+"/"+total,percent:Math.round(100*right/total),elapsed:Math.floor(sec/60)+":"+("0"+sec%60).slice(-2),
+    wrong:QORDER.filter(function(k){return !(S.ans[k]&&S.ans[k].ok);}).map(function(k){return (QORDER.indexOf(k)+1)+". "+QS[k].topic+": "+val(QS[k].q);}).join(" | "),
+    device:S.model,tool:S.app,protocol:E().proto.map(function(g,gi){return g[0]+": "+g[1][S.proto[gi]];}).join(" | "),
+    data:cs.map(function(c,i){return c+": "+S.d[i].map(function(x){return cellVal(x)+(x.x?"*":"");}).join(", ")+" (ממוצע "+avg(i)+")";}).join(" | "),
+    guess:String(S.guess),notes:S.notes,conclusion:S.concl};
+  try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(payload)}).catch(function(){});}catch(e){}
+  S.sent=true;save();
+}
 function scrSummary(){
   var e=E(),right=QORDER.filter(function(k){return S.ans[k]&&S.ans[k].ok;}).length,total=QORDER.length,pass=100*right/total>=PASS;
   var wrong=QORDER.filter(function(k){return !(S.ans[k]&&S.ans[k].ok);}).map(function(k){return QS[k].topic;});
@@ -545,8 +618,10 @@ function scrSummary(){
     tableHTML()+'<p class="meta">'+guessLine()+'</p>'+
     '<div class="score"><div class="ring'+(pass?"":" low")+'">'+right+'</div><div><b>'+right+" מתוך "+total+'</b> בשאלות הסגורות'+(wrong.length?'<div class="tags">'+wrong.map(function(t){return "<span>"+t+"</span>";}).join("")+'</div>':"")+'</div></div>'+
     '<p class="ans"><b>מה השתבש באיסוף</b>'+esc(S.notes)+'</p><p class="ans"><b>מה מצאנו ומה נשנה</b>'+esc(S.concl)+'</p>'+
+    (SHEET_URL?'<p class="sent">✓ נשלח למורה</p>':"")+
     '<p class="submit">כל אחד ואחת מכם מצלמים את המסך הזה ומגישים אותו במטלה האישית שבקורס ב־<bdi class="nowrap">Google Classroom</bdi>.</p>'+
     '');
+  sendResults(right,total);
   if(pass)confetti();
 }
 
