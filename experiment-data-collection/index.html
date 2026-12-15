@@ -128,6 +128,14 @@ input:disabled,textarea:disabled{background:var(--sand);opacity:1;color:var(--in
 .mrow .res{grid-column:2/-1;font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .swap{background:var(--sun);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:600;font-size:.95rem}
 
+.tools{display:grid;gap:8px}
+.tool{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;color:var(--ink);text-decoration:none}
+a.tool{box-shadow:3px 3px 0 var(--violet);transition:transform .15s var(--soft)}
+a.tool:active{transform:translate(2px,2px)}
+.tool .tp{font-size:.78rem;font-weight:700;background:var(--violet-soft);color:var(--violet);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tool .tb{display:grid;line-height:1.35;min-width:0}
+.tool .tb span{font-size:.88rem;color:var(--muted)}
+.tool .tg{font-weight:700;color:var(--violet);font-size:.9rem;white-space:nowrap}
 /* bars */
 .bars{display:grid;gap:8px}
 .brow{display:grid;grid-template-columns:minmax(72px,auto) 1fr auto;gap:8px;align-items:center}
@@ -165,7 +173,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
-<div class="wrap"><div id="app"></div><footer>רוני רובן, ויצו נהלל · תשפ"ז</footer></div>
+<div class="wrap"><div id="app"></div><footer>רוני רובן, ויצו נהלל · תשפ"ז<br><button class="btn text" id="reset" type="button" style="font-size:.85rem">התחל מחדש</button></footer></div>
 <canvas id="confetti" hidden></canvas>
 
 <script>
@@ -187,12 +195,12 @@ var IC = {
 var EXPS = {
  steps:{name:"מד הצעדים", ask:"האם הטלפון סופר צעדים נכון, כשהוא בכיס וכשהוא ביד?",
   blurb:"הולכים 100 צעדים, סופרים אותם בשקט במונה שבדף, ובודקים כמה ספר הטלפון.",
-  needs:"צריך טלפון אחד עם אפליקציית בריאות שסופרת צעדים.",
+  needs:"צריך טלפון אחד עם אפליקציה שסופרת צעדים. במסך הבא יש קישורים לאפליקציות חינמיות.",
   unit:"צעדים שהטלפון ספר", short:"צעדים", conds:["הטלפון בכיס","הטלפון ביד"], appHint:"למשל: בריאות",
   measured:"מספר הצעדים שהטלפון ספר",
   guessQ:"מתוך 100 צעדים אמיתיים, כמה לדעתכם הטלפון יספור כשהוא בכיס?",
   proto:[["באיזה כיס הטלפון",["קדמי ימני","קדמי שמאלי","אחורי"]],["איפה הולכים",["במסדרון","בחצר","בכיתה"]],["איך מחזיקים אותו במצב השני",["ביד שמתנדנדת","ביד צמודה לגוף"]]],
-  how:["בטלפון שמודד פותחים את אפליקציית הבריאות וכותבים כאן כמה צעדים היא מציגה עכשיו, בשדה \"לפני\".",
+  how:["בטלפון שמודד פותחים את אפליקציית הצעדים שבחרתם וכותבים כאן כמה צעדים היא מציגה עכשיו, בשדה \"לפני\".",
        "אחד או אחת מכם הולכים בקצב רגיל עם הטלפון. השני או השנייה הולכים לצידם ומקישים על המונה בכל צעד. בלי לספור בקול.",
        "כשהמונה מגיע ל־100, עוצרים. מחכים כמה שניות, מרעננים את האפליקציה וכותבים את המספר החדש בשדה \"אחרי\"."]},
  noise:{name:"מד הרעש", ask:"איזה מקום בבית הספר הכי רועש בזמן שיעור?",
@@ -207,7 +215,7 @@ var EXPS = {
        "אם מישהו דיבר לידכם או שדלת נטרקה, מסמנים \"משהו הפריע\" ולא מוחקים את המדידה."]},
  net:{name:"מפת הקליטה", ask:"באיזו נקודה בבית הספר הגלישה הכי מהירה?",
   blurb:"בודקים מהירות גלישה בשלוש נקודות ומגלים איפה הרשת חזקה ואיפה היא נחלשת.",
-  needs:"צריך טלפון אחד שמחובר לרשת. הבדיקה נעשית באתר חינמי, בלי התקנה.",
+  needs:"צריך טלפון אחד שמחובר לרשת. הבדיקה נעשית באתר חינמי, והקישור במסך הבא.",
   unit:"מהירות גלישה, מגה־ביט לשנייה", short:"מהירות", appHint:"", appDefault:"אתר fast.com",
   measured:"מהירות הגלישה שנמדדה",
   guessQ:"באיזו משלוש הנקודות הגלישה תהיה לדעתכם הכי מהירה?",
@@ -216,6 +224,26 @@ var EXPS = {
        "מחכים עד שהמספר מפסיק להשתנות, וכותבים אותו בשורה המתאימה בטבלה.",
        "לפני המדידה הבאה מרעננים את האתר. לא זזים מהנקודה עד שגומרים בה שלוש מדידות."]}
 };
+
+/* ---------- measuring tools: verified store links, all free ---------- */
+var PLAY="https://play.google.com/store/apps/details?id=", APPLE="https://apps.apple.com/il/app/";
+var TOOLS={
+ steps:[["אייפון","בריאות","מותקנת בכל אייפון. פותחים אותה ובוחרים \"צעדים\".",""],
+        ["אייפון","Pedometer++","חינם בחנות. מציגה את מספר הצעדים של היום במסך הראשי.",APPLE+"pedometer/id712286167"],
+        ["אנדרואיד","Samsung Health","מותקנת בטלפונים של סמסונג. הצעדים מופיעים במסך הראשי.",PLAY+"com.sec.android.app.shealth"],
+        ["אנדרואיד","Google Fit","חינם בחנות, לכל טלפון אנדרואיד.",PLAY+"com.google.android.apps.fitness"]],
+ noise:[["כל טלפון","מד הרעש של הדף","בנוי בתוך הדף הזה, בלי התקנה. תפגשו אותו במסך הבא.",""],
+        ["אייפון","NIOSH Sound Level Meter","חינם בחנות. למי שמעדיף אפליקציה שמציגה דציבלים.",APPLE+"niosh-sound-level-meter/id1096545820"],
+        ["אנדרואיד","Sound Meter","חינם בחנות. למי שמעדיף אפליקציה שמציגה דציבלים.",PLAY+"kr.sira.sound"]],
+ net:[["כל טלפון","אתר fast.com","נפתח בדפדפן, בלי התקנה, ומתחיל למדוד לבד.","https://fast.com"],
+      ["אייפון","FAST Speed Test","אותה בדיקה כאפליקציה, חינם בחנות.",APPLE+"fast-speed-test/id1133348139"],
+      ["אנדרואיד","FAST Speed Test","אותה בדיקה כאפליקציה, חינם בחנות.",PLAY+"com.netflix.Speedtest"]]
+};
+function toolsHTML(){
+  return '<div class="tools">'+TOOLS[S.exp].map(function(t){
+    var inner='<span class="tp">'+t[0]+'</span><span class="tb"><b><bdi>'+t[1]+'</bdi></b><span>'+t[2]+'</span></span>'+(t[3]?'<span class="tg">פתיחה ↗</span>':'');
+    return t[3]?'<a class="tool" href="'+t[3]+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="tool">'+inner+'</div>';}).join("")+'</div>';
+}
 
 /* ---------- closed questions; opts[0] is always the correct one, order is shuffled once ---------- */
 var QS = {
@@ -342,7 +370,8 @@ function scrRoles(){
   frame("roles",'<div class="kicker">תפקידים וציוד</div><p class="prompt">'+esc(e.ask)+'</p>'+
     '<div class="ctx">זו שאלת החקר שלכם. כדי לענות עליה צריך שני תפקידים: מי שמודד בטלפון, ומי שרושם בדף הזה. '+(S.exp==="steps"?"הטלפון שסופר את הצעדים נשאר אותו טלפון לאורך כל הניסוי.":"באמצע הדרך תתחלפו, אבל הטלפון שמודד נשאר אותו טלפון.")+'</div>'+
     (pair?'<div class="grp"><b>מי מודד ראשון?</b>'+segHTML("who",[S.n1,S.n2],S.who)+'</div>':"")+
-    '<p class="how">כתבו את פרטי הטלפון שמודד. נחזור אליהם בהמשך.</p>'+
+    '<div class="grp"><b>במה מודדים?</b><span class="small muted">בחרו כלי אחד שמתאים לטלפון שמודד, ופתחו אותו עכשיו כדי לוודא שהוא עובד.</span>'+toolsHTML()+'</div>'+
+    '<p class="how">כתבו את פרטי הטלפון שמודד ואת הכלי שבחרתם. נחזור אליהם בהמשך.</p>'+
     '<div class="two"><label class="f">דגם הטלפון שמודד<input type="text" id="model" value="'+esc(S.model)+'" placeholder="למשל: גלקסי A54"></label>'+
     '<label class="f">באיזו אפליקציה או אתר מודדים<input type="text" id="appn" value="'+esc(S.app)+'" placeholder="'+esc(e.appHint)+'"></label></div>');
   $$('input[name="who"]').forEach(function(r){r.addEventListener("change",function(){S.who=Number(r.value);save();});});
@@ -435,7 +464,7 @@ function scrCollect(){
   var st=S.exp==="steps";
   var body='<div class="kicker">אוספים נתונים</div><p class="prompt">'+(st?"שלוש הליכות בכל מצב.":"שלוש מדידות בכל מקום.")+'</p>'+
     '<div class="ctx">עכשיו זה אמיתי: כל מספר שתכתבו כאן נכנס לנתונים שלכם. עובדים לפי הנוהל שקבעתם, ובודקים כל שורה מיד אחרי שמקלידים אותה.</div>'+
-    '<details><summary class="how" style="cursor:pointer">איך מודדים? תזכורת</summary><ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol></details>'+instHTML();
+    '<details><summary class="how" style="cursor:pointer">איך מודדים, ובמה? תזכורת</summary><ol class="steps">'+e.how.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ol>'+toolsHTML()+'</details>'+instHTML();
   cs.forEach(function(cn,ci){
     if(ci===1&&S.n2&&!st)body+='<p class="swap">מתחלפים בתפקידים: מי שמדד עכשיו רושם.</p>';
     body+='<div class="cond"><h3>'+esc(cn)+'</h3>';
@@ -517,9 +546,7 @@ function scrSummary(){
     '<div class="score"><div class="ring'+(pass?"":" low")+'">'+right+'</div><div><b>'+right+" מתוך "+total+'</b> בשאלות הסגורות'+(wrong.length?'<div class="tags">'+wrong.map(function(t){return "<span>"+t+"</span>";}).join("")+'</div>':"")+'</div></div>'+
     '<p class="ans"><b>מה השתבש באיסוף</b>'+esc(S.notes)+'</p><p class="ans"><b>מה מצאנו ומה נשנה</b>'+esc(S.concl)+'</p>'+
     '<p class="submit">כל אחד ואחת מכם מצלמים את המסך הזה ומגישים אותו במטלה האישית שבקורס ב־<bdi class="nowrap">Google Classroom</bdi>.</p>'+
-    '<div class="nav" style="justify-content:flex-end"><button class="btn sm" id="again" type="button">התחל מחדש</button></div>');
-  var armed=false;
-  $("#again").addEventListener("click",function(ev){if(!armed){armed=true;ev.target.textContent="לחצו שוב כדי למחוק את כל הנתונים";return;}S=fresh();save();render();window.scrollTo(0,0);});
+    '');
   if(pass)confetti();
 }
 
@@ -551,6 +578,11 @@ function render(){
   else if(id==="summary")scrSummary();
   else scrQ(id);
 }
+var rs=document.getElementById("reset"),armed=false;
+rs.addEventListener("click",function(){
+  if(S.step<0)return;
+  if(!armed){armed=true;rs.textContent="לחצו שוב כדי למחוק הכול ולחזור לעמוד הפתיחה";setTimeout(function(){armed=false;rs.textContent="התחל מחדש";},5000);return;}
+  armed=false;rs.textContent="התחל מחדש";stopMeter();S=fresh();save();render();window.scrollTo(0,0);});
 load();render();
 })();
 </script>
